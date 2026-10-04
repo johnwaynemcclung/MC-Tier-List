@@ -131,6 +131,7 @@
             border-radius: 6px;
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.05);
+            height: auto !important;
         }
 
         .tier-header {
@@ -146,6 +147,7 @@
             padding: 8px 12px;
             position: relative;
             line-height: 1.2;
+            flex-shrink: 0;
         }
 
         .tier-header-text {
@@ -185,6 +187,7 @@
             cursor: pointer;
         }
 
+        /* Restored Flex-Wrap for Full Board Screenshots */
         .tier-dropzone {
             flex-grow: 1;
             display: flex;
@@ -193,6 +196,9 @@
             padding: 8px;
             align-items: center;
             min-height: 95px;
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
         }
 
         .tier-actions {
@@ -203,6 +209,7 @@
             align-items: center;
             gap: 4px;
             background-color: rgba(0,0,0,0.4);
+            flex-shrink: 0;
         }
 
         .tier-actions button {
@@ -234,6 +241,7 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.4);
             transition: transform 0.15s ease, border-color 0.15s ease;
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .hero-card:active {
@@ -298,6 +306,7 @@
             border-radius: 8px;
             padding: 16px;
             border: 1px solid var(--border-color);
+            height: auto !important;
         }
 
         .pool-header {
@@ -408,18 +417,6 @@
             border: 1px solid rgba(255,255,255,0.4);
         }
 
-        /* Remove height limits and scrollbars from hero pool and tiers */
-        #heroPool, 
-        #pool-container, 
-        .pool-container, 
-        .hero-pool, 
-        .tier-content, 
-        .tier-row {
-          height: auto !important;
-          max-height: none !important;
-          overflow: visible !important;
-        }
-
         /* Hero Card Hover Enlargement (200% with 0.4s Delay) */
         .card-container, 
         .hero-card, 
@@ -443,12 +440,9 @@
 
     <div class="header-container">
         <div class="header-left">
-            <!-- Fixed SVG Banner Graphic with Adjusted ViewBox and Text Offsets -->
             <svg class="banner-art-svg" viewBox="0 0 355 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- MARVEL Red Box -->
                 <rect x="5" y="5" width="125" height="50" rx="3" fill="#E62429"/>
                 <text x="67.5" y="41" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Impact, Arial" font-weight="900" font-size="34" fill="#FFFFFF" text-anchor="middle" letter-spacing="-1">MARVEL</text>
-                <!-- CHAMPIONS Text -->
                 <text x="142" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Impact, Arial" font-weight="800" font-size="22" fill="#FFFFFF" letter-spacing="0.8">CHAMPIONS</text>
                 <text x="142" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial" font-weight="700" font-size="10" fill="#9AA1B9" letter-spacing="1.8">THE CARD GAME</text>
             </svg>
@@ -478,7 +472,6 @@
             <div class="filter-group">
                 <input type="text" id="search-input" placeholder="Search hero..." oninput="filterHeroes()">
                 
-                <!-- Filter 1: Release Wave / Cycle -->
                 <select id="wave-filter" onchange="filterHeroes()">
                     <option value="ALL">All Waves / Cycles</option>
                     <option value="Core & Wave 1">Core Set & Wave 1</option>
@@ -494,7 +487,6 @@
                     <option value="Fear No Evil">Fear No Evil & Street Level</option>
                 </select>
 
-                <!-- Filter 2: Team / Printed Traits (Alphabetized A-Z) -->
                 <select id="team-filter" onchange="filterHeroes()">
                     <option value="ALL">All Printed Traits</option>
                     <option value="Asgardian">Asgardian</option>
@@ -531,7 +523,6 @@
 
         let selectedHeroForContext = null;
 
-        // Master Pool with Strict In-Game Printed Traits (Hero + Alter-Ego)
         const masterHeroPool = [
             // Core Set & Wave 1
             { id: 'spider-man', name: 'Spider-Man', alter: 'Peter Parker', wave: 'Core & Wave 1', team: 'Web-Warrior Avenger', aspect: 'justice', cardCode: '01001a' },
@@ -631,7 +622,6 @@
             renderTierBoard();
             renderHeroPool();
 
-            // Hide right-click context menu when clicking anywhere else
             document.addEventListener('click', () => {
                 const menu = document.getElementById('context-menu');
                 menu.style.display = 'none';
@@ -773,7 +763,7 @@
             e.dataTransfer.dropEffect = 'move';
         }
 
-        /* Positional Drop Handling (Reordering cards within & across tiers) */
+        /* Multi-Line 2D Spatial Distance Calculation */
         function handleDrop(e) {
             e.preventDefault();
             const heroId = e.dataTransfer.getData('text/plain');
@@ -783,17 +773,31 @@
 
             const targetTierId = dropzone.dataset.tierId || null;
             
-            // Determine exact insertion index based on mouse position relative to existing cards
             let targetIndex = null;
             const existingCards = Array.from(dropzone.querySelectorAll('.hero-card:not(#card-' + heroId + ')'));
             
-            for (let i = 0; i < existingCards.length; i++) {
-                const box = existingCards[i].getBoundingClientRect();
-                const cardMidpointX = box.left + box.width / 2;
-                if (e.clientX < cardMidpointX) {
-                    targetIndex = i;
-                    break;
-                }
+            if (existingCards.length > 0) {
+                // Find nearest card center in wrapped 2D space
+                let closestIndex = 0;
+                let minDistance = Infinity;
+
+                existingCards.forEach((card, index) => {
+                    const box = card.getBoundingClientRect();
+                    const cardMidX = box.left + box.width / 2;
+                    const cardMidY = box.top + box.height / 2;
+                    
+                    const dist = Math.hypot(e.clientX - cardMidX, e.clientY - cardMidY);
+                    if (dist < minDistance) {
+                        minDistance = dist;
+                        closestIndex = index;
+                    }
+                });
+
+                const closestBox = existingCards[closestIndex].getBoundingClientRect();
+                const closestMidX = closestBox.left + closestBox.width / 2;
+                
+                // If cursor is to the right of nearest card center, insert after it
+                targetIndex = (e.clientX > closestMidX) ? closestIndex + 1 : closestIndex;
             }
 
             moveHeroToDestination(heroId, targetTierId, targetIndex);
@@ -803,7 +807,6 @@
             let foundHero = masterHeroPool.find(h => h.id === heroId);
             if (!foundHero) return;
 
-            // Remove hero from wherever they currently live
             unrankedPool = unrankedPool.filter(h => h.id !== heroId);
             tiers.forEach(t => {
                 t.heroes = t.heroes.filter(h => h.id !== heroId);
@@ -906,7 +909,6 @@
             }
         }
 
-        // True "Save As" file export (.json)
         function saveListToStorage() {
             const saveData = {
                 tiers: tiers,
@@ -921,7 +923,6 @@
             downloadAnchor.remove();
         }
 
-        // True File Picker upload (.json)
         function loadListFromStorage() {
             const fileInput = document.createElement('input');
             fileInput.type = 'file';
