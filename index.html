@@ -124,14 +124,16 @@
             border: 1px solid var(--border-color);
         }
 
+        /* FIX 1: Allow hovered cards to extend outside row boundaries without clipping */
         .tier-row {
             display: flex;
             min-height: 95px;
             background-color: rgba(0, 0, 0, 0.25);
             border-radius: 6px;
-            overflow: hidden;
+            overflow: visible !important;
             border: 1px solid rgba(255, 255, 255, 0.05);
             height: auto !important;
+            position: relative;
         }
 
         .tier-header {
@@ -148,6 +150,8 @@
             position: relative;
             line-height: 1.2;
             flex-shrink: 0;
+            border-top-left-radius: 6px;
+            border-bottom-left-radius: 6px;
         }
 
         .tier-header-text {
@@ -187,7 +191,6 @@
             cursor: pointer;
         }
 
-        /* Restored Flex-Wrap for Full Board Screenshots */
         .tier-dropzone {
             flex-grow: 1;
             display: flex;
@@ -210,6 +213,8 @@
             gap: 4px;
             background-color: rgba(0,0,0,0.4);
             flex-shrink: 0;
+            border-top-right-radius: 6px;
+            border-bottom-right-radius: 6px;
         }
 
         .tier-actions button {
@@ -380,7 +385,7 @@
             border: 1px solid var(--border-color);
             border-radius: 6px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.6);
-            z-index: 1000;
+            z-index: 10000;
             min-width: 180px;
             overflow: hidden;
             padding: 4px 0;
@@ -763,7 +768,7 @@
             e.dataTransfer.dropEffect = 'move';
         }
 
-        /* Multi-Line 2D Spatial Distance Calculation */
+        /* FIX 2: Enhanced Drop Handling for Easy End-of-Tier Placement */
         function handleDrop(e) {
             e.preventDefault();
             const heroId = e.dataTransfer.getData('text/plain');
@@ -772,32 +777,36 @@
             if (!dropzone) return;
 
             const targetTierId = dropzone.dataset.tierId || null;
-            
             let targetIndex = null;
             const existingCards = Array.from(dropzone.querySelectorAll('.hero-card:not(#card-' + heroId + ')'));
             
             if (existingCards.length > 0) {
-                // Find nearest card center in wrapped 2D space
-                let closestIndex = 0;
-                let minDistance = Infinity;
-
-                existingCards.forEach((card, index) => {
-                    const box = card.getBoundingClientRect();
-                    const cardMidX = box.left + box.width / 2;
-                    const cardMidY = box.top + box.height / 2;
-                    
-                    const dist = Math.hypot(e.clientX - cardMidX, e.clientY - cardMidY);
-                    if (dist < minDistance) {
-                        minDistance = dist;
-                        closestIndex = index;
-                    }
-                });
-
-                const closestBox = existingCards[closestIndex].getBoundingClientRect();
-                const closestMidX = closestBox.left + closestBox.width / 2;
+                const lastCardBox = existingCards[existingCards.length - 1].getBoundingClientRect();
                 
-                // If cursor is to the right of nearest card center, insert after it
-                targetIndex = (e.clientX > closestMidX) ? closestIndex + 1 : closestIndex;
+                // If cursor is dropped past the right edge of the last card, place at the very end
+                if (e.clientX > lastCardBox.right && e.clientY >= lastCardBox.top && e.clientY <= lastCardBox.bottom + 40) {
+                    targetIndex = existingCards.length;
+                } else {
+                    let closestIndex = 0;
+                    let minDistance = Infinity;
+
+                    existingCards.forEach((card, index) => {
+                        const box = card.getBoundingClientRect();
+                        const cardMidX = box.left + box.width / 2;
+                        const cardMidY = box.top + box.height / 2;
+                        
+                        const dist = Math.hypot(e.clientX - cardMidX, e.clientY - cardMidY);
+                        if (dist < minDistance) {
+                            minDistance = dist;
+                            closestIndex = index;
+                        }
+                    });
+
+                    const closestBox = existingCards[closestIndex].getBoundingClientRect();
+                    const closestMidX = closestBox.left + closestBox.width / 2;
+                    
+                    targetIndex = (e.clientX > closestMidX) ? closestIndex + 1 : closestIndex;
+                }
             }
 
             moveHeroToDestination(heroId, targetTierId, targetIndex);
