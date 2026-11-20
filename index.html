@@ -439,7 +439,7 @@
           z-index: 9999 !important;
           box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
         }    
-</style>
+    </style>
 </head>
 <body>
 
@@ -618,7 +618,9 @@
             { id: 'daredevil', name: 'Daredevil', alter: 'Matt Murdock', wave: 'Fear No Evil', team: 'Defender Martial-Artist Lawyer', aspect: 'justice', cardCode: '60001a' },
             { id: 'echo', name: 'Echo', alter: 'Maya Lopez', wave: 'Fear No Evil', team: 'Defender Martial-Artist', aspect: 'protection', cardCode: '60037a' },
             { id: 'jessica-jones', name: 'Jessica Jones', alter: 'Jessica Jones', wave: 'Fear No Evil', team: 'Defender Private-Eye', aspect: 'justice', cardCode: '61001a' },
-            { id: 'luke-cage', name: 'Luke Cage', alter: 'Luke Cage', wave: 'Fear No Evil', team: 'Defender Martial-Artist Hero-For-Hire', aspect: 'protection', cardCode: '62001a' }
+            { id: 'luke-cage', name: 'Luke Cage', alter: 'Luke Cage', wave: 'Fear No Evil', team: 'Defender Martial-Artist Hero-For-Hire', aspect: 'protection', cardCode: '62001a' },
+            { id: 'elektra', name: 'Elektra', alter: 'Elektra Natchios', wave: 'Fear No Evil', team: 'Defender Martial-Artist Assassin', aspect: 'aggression', cardCode: '63001a' },
+            { id: 'iron-fist', name: 'Iron Fist', alter: 'Danny Rand', wave: 'Fear No Evil', team: 'Defender Martial-Artist Hero-For-Hire', aspect: 'protection', cardCode: '64001a' }
         ];
 
         let unrankedPool = [...masterHeroPool];
@@ -946,6 +948,18 @@
                         if (data.tiers && data.unrankedPool) {
                             tiers = data.tiers;
                             unrankedPool = data.unrankedPool;
+
+                            // Automatically append any newly added heroes from masterHeroPool
+                            const existingIds = new Set([
+                                ...unrankedPool.map(h => h.id),
+                                ...tiers.flatMap(t => t.heroes.map(h => h.id))
+                            ]);
+                            masterHeroPool.forEach(hero => {
+                                if (!existingIds.has(hero.id)) {
+                                    unrankedPool.push(hero);
+                                }
+                            });
+
                             renderTierBoard();
                             renderHeroPool();
                             alert('Tier list loaded successfully!');
