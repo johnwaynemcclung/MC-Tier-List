@@ -45,7 +45,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             padding: 24px 28px;
             border-bottom: 2px solid var(--border-color);
             border-radius: 8px;
@@ -56,6 +56,7 @@
             background-color: var(--bg-secondary);
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
             gap: 20px;
+            flex-wrap: wrap;
         }
 
         .header-left {
@@ -93,6 +94,7 @@
             display: flex;
             gap: 10px;
             z-index: 2;
+            flex-wrap: wrap;
         }
 
         button {
@@ -112,6 +114,51 @@
             color: white;
         }
 
+        /* Global Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-secondary);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filter-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-stats {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.3);
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .clear-filter-btn {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            background-color: rgba(230, 36, 41, 0.2);
+            border-color: rgba(230, 36, 41, 0.5);
+        }
+
         /* Tier Board */
         #tier-board {
             display: flex;
@@ -124,7 +171,6 @@
             border: 1px solid var(--border-color);
         }
 
-        /* FIX 1: Allow hovered cards to extend outside row boundaries without clipping */
         .tier-row {
             display: flex;
             min-height: 95px;
@@ -160,6 +206,14 @@
             cursor: pointer;
             word-wrap: break-word;
             padding-right: 4px;
+        }
+
+        .tier-match-count {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            opacity: 0.85;
+            margin-top: 4px;
         }
 
         .color-picker-btn {
@@ -244,7 +298,7 @@
             border: 2px solid var(--border-color);
             position: relative;
             box-shadow: 0 2px 5px rgba(0,0,0,0.4);
-            transition: transform 0.15s ease, border-color 0.15s ease;
+            transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.2s ease, filter 0.2s ease;
             overflow: hidden;
             flex-shrink: 0;
         }
@@ -253,10 +307,19 @@
             cursor: grabbing;
         }
 
-        .hero-card:hover {
-            transform: translateY(-2px);
-            border-color: #ffffff;
-            z-index: 10;
+        /* Spotlight Filtering States on the Tier Board */
+        .hero-card.filter-dimmed {
+            opacity: 0.18;
+            filter: grayscale(85%);
+        }
+
+        .hero-card.filter-highlighted {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.55);
+        }
+
+        .hero-card.filter-hidden {
+            display: none !important;
         }
 
         .hero-img {
@@ -370,11 +433,12 @@
             flex-wrap: wrap;
             gap: 6px;
             min-height: 120px;
-            max-height: 380px;
-            overflow-y: auto;
             padding: 8px;
             background-color: rgba(0, 0, 0, 0.2);
             border-radius: 6px;
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
         }
 
         /* Right-Click Custom Context Menu */
@@ -423,20 +487,19 @@
         }
 
         /* Hero Card Hover Enlargement (200% with 0.4s Delay) */
-        .card-container, 
-        .hero-card, 
-        .card-item {
-          transition: transform 0.15s ease-in-out, z-index 0.15s ease-in-out;
+        .hero-card {
+          transition: transform 0.15s ease-in-out, z-index 0.15s ease-in-out, opacity 0.2s ease, filter 0.2s ease;
           transition-delay: 0s;
           transform-origin: center center;
         }
 
-        .card-container:hover, 
-        .hero-card:hover, 
-        .card-item:hover {
+        .hero-card:hover {
           transform: scale(2.0);
           transition-delay: 0.4s;
           z-index: 9999 !important;
+          opacity: 1 !important;
+          filter: none !important;
+          border-color: #ffffff;
           box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
         }    
     </style>
@@ -464,6 +527,57 @@
         </div>
     </div>
 
+    <!-- Unified Filter & Tier Spotlight Bar -->
+    <div class="filter-bar">
+        <div class="filter-bar-left">
+            <span class="filter-label">🔍 Filter & Spotlight:</span>
+            <input type="text" id="search-input" placeholder="Search hero..." oninput="applyFilters()">
+            
+            <select id="wave-filter" onchange="applyFilters()">
+                <option value="ALL">All Waves / Cycles</option>
+                <option value="Core & Wave 1">Core Set & Wave 1</option>
+                <option value="Red Skull & Wave 2">Red Skull & Wave 2</option>
+                <option value="Guardians Cycle">Guardians Cycle & Wave 3</option>
+                <option value="Mad Titan's Shadow">Mad Titan's Shadow & Wave 4</option>
+                <option value="Sinister Motives">Sinister Motives Cycle</option>
+                <option value="Mutant Genesis">Mutant Genesis & X-Men</option>
+                <option value="NeXt Evolution">NeXt Evolution & X-Force</option>
+                <option value="Age of Apocalypse">Age of Apocalypse Cycle</option>
+                <option value="Agents of SHIELD">Agents of S.H.I.E.L.D. Cycle</option>
+                <option value="Civil War">Civil War Wave</option>
+                <option value="Fear No Evil">Fear No Evil & Street Level</option>
+            </select>
+
+            <select id="team-filter" onchange="applyFilters()">
+                <option value="ALL">All Printed Traits</option>
+                <option value="Asgardian">Asgardian</option>
+                <option value="Avenger">Avenger</option>
+                <option value="Champion">Champion</option>
+                <option value="Defender">Defender</option>
+                <option value="Gamma">Gamma</option>
+                <option value="Guardian">Guardian</option>
+                <option value="Martial-Artist">Martial Artist</option>
+                <option value="Mutant">Mutant (X-Men / X-Force)</option>
+                <option value="Mystic">Mystic</option>
+                <option value="SHIELD">S.H.I.E.L.D.</option>
+                <option value="Wakanda">Wakanda</option>
+                <option value="Web-Warrior">Web-Warrior</option>
+                <option value="X-Force">X-Force</option>
+                <option value="X-Men">X-Men</option>
+            </select>
+
+            <select id="board-filter-mode" onchange="applyFilters()" title="Choose how non-matching heroes appear on the tier board">
+                <option value="SPOTLIGHT">Board Mode: Spotlight (Dim Others)</option>
+                <option value="HIDE">Board Mode: Hide Non-Matching</option>
+                <option value="POOL_ONLY">Board Mode: Filter Unranked Pool Only</option>
+            </select>
+
+            <button class="clear-filter-btn" id="clear-filters-btn" style="display:none;" onclick="clearFilters()">✕ Clear Filters</button>
+        </div>
+
+        <div class="filter-stats" id="filter-stats">Showing all 69 heroes</div>
+    </div>
+
     <!-- Tier List Board -->
     <div id="tier-board"></div>
 
@@ -473,42 +587,6 @@
             <div class="pool-title-group">
                 <h3>Unranked Heroes (<span id="pool-count">0</span>)</h3>
                 <span class="instruction-badge">💡 Drag & drop or right-click hero to select tier</span>
-            </div>
-            <div class="filter-group">
-                <input type="text" id="search-input" placeholder="Search hero..." oninput="filterHeroes()">
-                
-                <select id="wave-filter" onchange="filterHeroes()">
-                    <option value="ALL">All Waves / Cycles</option>
-                    <option value="Core & Wave 1">Core Set & Wave 1</option>
-                    <option value="Red Skull & Wave 2">Red Skull & Wave 2</option>
-                    <option value="Guardians Cycle">Guardians Cycle & Wave 3</option>
-                    <option value="Mad Titan's Shadow">Mad Titan's Shadow & Wave 4</option>
-                    <option value="Sinister Motives">Sinister Motives Cycle</option>
-                    <option value="Mutant Genesis">Mutant Genesis & X-Men</option>
-                    <option value="NeXt Evolution">NeXt Evolution & X-Force</option>
-                    <option value="Age of Apocalypse">Age of Apocalypse Cycle</option>
-                    <option value="Agents of SHIELD">Agents of S.H.I.E.L.D. Cycle</option>
-                    <option value="Civil War">Civil War Wave</option>
-                    <option value="Fear No Evil">Fear No Evil & Street Level</option>
-                </select>
-
-                <select id="team-filter" onchange="filterHeroes()">
-                    <option value="ALL">All Printed Traits</option>
-                    <option value="Asgardian">Asgardian</option>
-                    <option value="Avenger">Avenger</option>
-                    <option value="Champion">Champion</option>
-                    <option value="Defender">Defender</option>
-                    <option value="Gamma">Gamma</option>
-                    <option value="Guardian">Guardian</option>
-                    <option value="Martial-Artist">Martial Artist</option>
-                    <option value="Mutant">Mutant (X-Men / X-Force)</option>
-                    <option value="Mystic">Mystic</option>
-                    <option value="SHIELD">S.H.I.E.L.D.</option>
-                    <option value="Wakanda">Wakanda</option>
-                    <option value="Web-Warrior">Web-Warrior</option>
-                    <option value="X-Force">X-Force</option>
-                    <option value="X-Men">X-Men</option>
-                </select>
             </div>
         </div>
         <div id="hero-pool" class="hero-pool tier-dropzone" ondrop="handleDrop(event)" ondragover="handleDragOver(event)"></div>
@@ -618,16 +696,13 @@
             { id: 'daredevil', name: 'Daredevil', alter: 'Matt Murdock', wave: 'Fear No Evil', team: 'Defender Martial-Artist Lawyer', aspect: 'justice', cardCode: '60001a' },
             { id: 'echo', name: 'Echo', alter: 'Maya Lopez', wave: 'Fear No Evil', team: 'Defender Martial-Artist', aspect: 'protection', cardCode: '60037a' },
             { id: 'jessica-jones', name: 'Jessica Jones', alter: 'Jessica Jones', wave: 'Fear No Evil', team: 'Defender Private-Eye', aspect: 'justice', cardCode: '61001a' },
-            { id: 'luke-cage', name: 'Luke Cage', alter: 'Luke Cage', wave: 'Fear No Evil', team: 'Defender Martial-Artist Hero-For-Hire', aspect: 'protection', cardCode: '62001a' },
-            { id: 'elektra', name: 'Elektra', alter: 'Elektra Natchios', wave: 'Fear No Evil', team: 'Defender Martial-Artist Assassin', aspect: 'aggression', cardCode: '63001a' },
-            { id: 'iron-fist', name: 'Iron Fist', alter: 'Danny Rand', wave: 'Fear No Evil', team: 'Defender Martial-Artist Hero-For-Hire', aspect: 'protection', cardCode: '64001a' }
+            { id: 'luke-cage', name: 'Luke Cage', alter: 'Luke Cage', wave: 'Fear No Evil', team: 'Defender Martial-Artist Hero-For-Hire', aspect: 'protection', cardCode: '62001a' }
         ];
 
         let unrankedPool = [...masterHeroPool];
 
         document.addEventListener('DOMContentLoaded', () => {
-            renderTierBoard();
-            renderHeroPool();
+            renderAll();
 
             document.addEventListener('click', () => {
                 const menu = document.getElementById('context-menu');
@@ -635,19 +710,80 @@
             });
         });
 
+        function renderAll() {
+            renderTierBoard();
+            renderHeroPool();
+            updateFilterUI();
+        }
+
+        function isFilterActive() {
+            const searchVal = document.getElementById('search-input').value.trim();
+            const waveVal = document.getElementById('wave-filter').value;
+            const teamVal = document.getElementById('team-filter').value;
+            return searchVal !== '' || waveVal !== 'ALL' || teamVal !== 'ALL';
+        }
+
+        function heroMatchesFilter(hero) {
+            const searchVal = document.getElementById('search-input').value.toLowerCase().trim();
+            const waveVal = document.getElementById('wave-filter').value;
+            const teamVal = document.getElementById('team-filter').value;
+
+            const matchesSearch = searchVal === '' || hero.name.toLowerCase().includes(searchVal) || hero.alter.toLowerCase().includes(searchVal);
+            const matchesWave = waveVal === 'ALL' || hero.wave === waveVal;
+            const matchesTeam = teamVal === 'ALL' || hero.team.split(' ').includes(teamVal);
+
+            return matchesSearch && matchesWave && matchesTeam;
+        }
+
+        function clearFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('wave-filter').value = 'ALL';
+            document.getElementById('team-filter').value = 'ALL';
+            applyFilters();
+        }
+
+        function applyFilters() {
+            renderAll();
+        }
+
+        function updateFilterUI() {
+            const active = isFilterActive();
+            const clearBtn = document.getElementById('clear-filters-btn');
+            const statsEl = document.getElementById('filter-stats');
+
+            clearBtn.style.display = active ? 'inline-block' : 'none';
+
+            if (!active) {
+                statsEl.textContent = `Showing all ${masterHeroPool.length} heroes`;
+            } else {
+                const rankedMatches = tiers.reduce((acc, tier) => acc + tier.heroes.filter(heroMatchesFilter).length, 0);
+                const unrankedMatches = unrankedPool.filter(heroMatchesFilter).length;
+                statsEl.textContent = `Matches: ${rankedMatches} ranked, ${unrankedMatches} unranked`;
+            }
+        }
+
         function renderTierBoard() {
             const board = document.getElementById('tier-board');
             board.innerHTML = '';
+
+            const filterActive = isFilterActive();
+            const boardMode = document.getElementById('board-filter-mode').value;
 
             tiers.forEach((tier) => {
                 const row = document.createElement('div');
                 row.className = 'tier-row';
                 row.id = tier.id;
 
+                const matchingCount = tier.heroes.filter(heroMatchesFilter).length;
+                const countBadge = (filterActive && boardMode !== 'POOL_ONLY')
+                    ? `<span class="tier-match-count">${matchingCount} of ${tier.heroes.length}</span>`
+                    : '';
+
                 row.innerHTML = `
                     <div class="tier-header" style="background-color: ${tier.color};">
                         <div class="tier-header-text" onclick="editTierLabel('${tier.id}')" title="Click to edit text">
                             ${tier.label}
+                            ${countBadge}
                         </div>
                         <div class="color-picker-btn" title="Click to change color">
                             🎨
@@ -655,7 +791,18 @@
                         </div>
                     </div>
                     <div class="tier-dropzone" data-tier-id="${tier.id}" ondrop="handleDrop(event)" ondragover="handleDragOver(event)">
-                        ${tier.heroes.map(hero => createHeroCardHTML(hero)).join('')}
+                        ${tier.heroes.map(hero => {
+                            let filterClass = '';
+                            if (filterActive && boardMode !== 'POOL_ONLY') {
+                                const matches = heroMatchesFilter(hero);
+                                if (matches) {
+                                    filterClass = 'filter-highlighted';
+                                } else {
+                                    filterClass = (boardMode === 'HIDE') ? 'filter-hidden' : 'filter-dimmed';
+                                }
+                            }
+                            return createHeroCardHTML(hero, filterClass);
+                        }).join('')}
                     </div>
                     <div class="tier-actions">
                         <button onclick="moveTier('${tier.id}', -1)">▲</button>
@@ -669,26 +816,19 @@
 
         function renderHeroPool() {
             const poolContainer = document.getElementById('hero-pool');
-            const searchVal = document.getElementById('search-input').value.toLowerCase();
-            const waveVal = document.getElementById('wave-filter').value;
-            const teamVal = document.getElementById('team-filter').value;
+            const filtered = unrankedPool.filter(heroMatchesFilter);
 
-            const filtered = unrankedPool.filter(hero => {
-                const matchesSearch = hero.name.toLowerCase().includes(searchVal) || hero.alter.toLowerCase().includes(searchVal);
-                const matchesWave = waveVal === 'ALL' || hero.wave === waveVal;
-                const matchesTeam = teamVal === 'ALL' || hero.team.includes(teamVal);
-                return matchesSearch && matchesWave && matchesTeam;
-            });
-
-            document.getElementById('pool-count').textContent = unrankedPool.length;
+            document.getElementById('pool-count').textContent = isFilterActive()
+                ? `${filtered.length} / ${unrankedPool.length}`
+                : unrankedPool.length;
             poolContainer.innerHTML = filtered.map(hero => createHeroCardHTML(hero)).join('');
         }
 
-        function createHeroCardHTML(hero) {
+        function createHeroCardHTML(hero, extraClass = '') {
             if (hero.cardCode && hero.cardCode.trim() !== '') {
                 const imgUrl = `https://marvelcdb.com/bundles/cards/${hero.cardCode}.png`;
                 return `
-                    <div class="hero-card" 
+                    <div class="hero-card ${extraClass}" 
                          draggable="true" 
                          id="card-${hero.id}" 
                          data-hero-id="${hero.id}" 
@@ -709,7 +849,7 @@
             }
 
             return `
-                <div class="hero-card" 
+                <div class="hero-card ${extraClass}" 
                      draggable="true" 
                      id="card-${hero.id}" 
                      data-hero-id="${hero.id}" 
@@ -770,7 +910,6 @@
             e.dataTransfer.dropEffect = 'move';
         }
 
-        /* FIX 2: Enhanced Drop Handling for Easy End-of-Tier Placement */
         function handleDrop(e) {
             e.preventDefault();
             const heroId = e.dataTransfer.getData('text/plain');
@@ -780,19 +919,18 @@
 
             const targetTierId = dropzone.dataset.tierId || null;
             let targetIndex = null;
-            const existingCards = Array.from(dropzone.querySelectorAll('.hero-card:not(#card-' + heroId + ')'));
+            const visibleCards = Array.from(dropzone.querySelectorAll('.hero-card:not(#card-' + heroId + '):not(.filter-hidden)'));
             
-            if (existingCards.length > 0) {
-                const lastCardBox = existingCards[existingCards.length - 1].getBoundingClientRect();
+            if (visibleCards.length > 0) {
+                const lastCardBox = visibleCards[visibleCards.length - 1].getBoundingClientRect();
                 
-                // If cursor is dropped past the right edge of the last card, place at the very end
                 if (e.clientX > lastCardBox.right && e.clientY >= lastCardBox.top && e.clientY <= lastCardBox.bottom + 40) {
-                    targetIndex = existingCards.length;
+                    targetIndex = null;
                 } else {
                     let closestIndex = 0;
                     let minDistance = Infinity;
 
-                    existingCards.forEach((card, index) => {
+                    visibleCards.forEach((card, index) => {
                         const box = card.getBoundingClientRect();
                         const cardMidX = box.left + box.width / 2;
                         const cardMidY = box.top + box.height / 2;
@@ -804,10 +942,16 @@
                         }
                     });
 
-                    const closestBox = existingCards[closestIndex].getBoundingClientRect();
+                    const targetCard = visibleCards[closestIndex];
+                    const closestBox = targetCard.getBoundingClientRect();
                     const closestMidX = closestBox.left + closestBox.width / 2;
-                    
-                    targetIndex = (e.clientX > closestMidX) ? closestIndex + 1 : closestIndex;
+                    const insertAfter = e.clientX > closestMidX;
+
+                    if (targetTierId) {
+                        const tier = tiers.find(t => t.id === targetTierId);
+                        const actualIdx = tier.heroes.filter(h => h.id !== heroId).findIndex(h => h.id === targetCard.dataset.heroId);
+                        targetIndex = insertAfter ? actualIdx + 1 : actualIdx;
+                    }
                 }
             }
 
@@ -840,8 +984,7 @@
                 }
             }
 
-            renderTierBoard();
-            renderHeroPool();
+            renderAll();
         }
 
         function quickMoveHero(heroId) {
@@ -864,7 +1007,7 @@
                 color: randomColor,
                 heroes: []
             });
-            renderTierBoard();
+            renderAll();
         }
 
         function deleteTier(tierId) {
@@ -873,8 +1016,7 @@
                 unrankedPool.push(...tier.heroes);
             }
             tiers = tiers.filter(t => t.id !== tierId);
-            renderTierBoard();
-            renderHeroPool();
+            renderAll();
         }
 
         function moveTier(tierId, direction) {
@@ -886,7 +1028,7 @@
             const temp = tiers[index];
             tiers[index] = tiers[newIndex];
             tiers[newIndex] = temp;
-            renderTierBoard();
+            renderAll();
         }
 
         function editTierLabel(tierId) {
@@ -895,7 +1037,7 @@
             const newLabel = prompt('Enter Tier Label:', tier.label);
             if (newLabel !== null && newLabel.trim() !== '') {
                 tier.label = newLabel.trim();
-                renderTierBoard();
+                renderAll();
             }
         }
 
@@ -903,20 +1045,15 @@
             const tier = tiers.find(t => t.id === tierId);
             if (tier) {
                 tier.color = newColor;
-                renderTierBoard();
+                renderAll();
             }
-        }
-
-        function filterHeroes() {
-            renderHeroPool();
         }
 
         function resetBoard() {
             if (confirm('Reset all heroes to unranked?')) {
                 unrankedPool = [...masterHeroPool];
                 tiers.forEach(t => t.heroes = []);
-                renderTierBoard();
-                renderHeroPool();
+                renderAll();
             }
         }
 
@@ -948,20 +1085,7 @@
                         if (data.tiers && data.unrankedPool) {
                             tiers = data.tiers;
                             unrankedPool = data.unrankedPool;
-
-                            // Automatically append any newly added heroes from masterHeroPool
-                            const existingIds = new Set([
-                                ...unrankedPool.map(h => h.id),
-                                ...tiers.flatMap(t => t.heroes.map(h => h.id))
-                            ]);
-                            masterHeroPool.forEach(hero => {
-                                if (!existingIds.has(hero.id)) {
-                                    unrankedPool.push(hero);
-                                }
-                            });
-
-                            renderTierBoard();
-                            renderHeroPool();
+                            renderAll();
                             alert('Tier list loaded successfully!');
                         } else {
                             alert('Invalid save file format.');
