@@ -551,13 +551,15 @@
             <select id="team-filter" onchange="applyFilters()">
                 <option value="ALL">All Printed Traits (Hero & Alter-Ego)</option>
                 <option value="Aerial">Aerial</option>
-                <option value="Asgardian">Asgardian</option>
+                <option value="Asgard">Asgard</option>
+                <option value="Attorney">Attorney</option>
                 <option value="Avenger">Avenger</option>
                 <option value="Champion">Champion</option>
                 <option value="Civilian">Civilian</option>
                 <option value="Defender">Defender</option>
                 <option value="Gamma">Gamma</option>
                 <option value="Genius">Genius</option>
+                <option value="Giant">Giant</option>
                 <option value="Guardian">Guardian</option>
                 <option value="Martial-Artist">Martial Artist</option>
                 <option value="Mutant">Mutant (X-Men / X-Force)</option>
@@ -580,7 +582,7 @@
             <button class="clear-filter-btn" id="clear-filters-btn" style="display:none;" onclick="clearFilters()">✕ Clear Filters</button>
         </div>
 
-        <div class="filter-stats" id="filter-stats">Showing all 69 heroes</div>
+        <div class="filter-stats" id="filter-stats">Showing all 71 heroes</div>
     </div>
 
     <!-- Tier List Board -->
@@ -613,14 +615,14 @@
 
         const masterHeroPool = [
             // Core Set & Wave 1
-            { id: 'spider-man', name: 'Spider-Man', alter: 'Peter Parker', wave: 'Core & Wave 1', team: 'Web-Warrior Avenger Civilian Genius', aspect: 'justice', cardCode: '01001a' },
-            { id: 'captain-marvel', name: 'Captain Marvel', alter: 'Carol Danvers', wave: 'Core & Wave 1', team: 'Avenger Aerial SHIELD Soldier', aspect: 'leadership', cardCode: '01010a' },
-            { id: 'she-hulk', name: 'She-Hulk', alter: 'Jennifer Walters', wave: 'Core & Wave 1', team: 'Avenger Gamma Lawyer', aspect: 'aggression', cardCode: '01019a' },
+            { id: 'spider-man', name: 'Spider-Man', alter: 'Peter Parker', wave: 'Core & Wave 1', team: 'Web-Warrior Avenger Genius', aspect: 'justice', cardCode: '01001a' },
+            { id: 'captain-marvel', name: 'Captain Marvel', alter: 'Carol Danvers', wave: 'Core & Wave 1', team: 'Avenger SHIELD Soldier', aspect: 'leadership', cardCode: '01010a' },
+            { id: 'she-hulk', name: 'She-Hulk', alter: 'Jennifer Walters', wave: 'Core & Wave 1', team: 'Avenger Gamma Attorney', aspect: 'aggression', cardCode: '01019a' },
             { id: 'iron-man', name: 'Iron Man', alter: 'Tony Stark', wave: 'Core & Wave 1', team: 'Avenger Genius', aspect: 'aggression', cardCode: '01029a' },
             { id: 'black-panther', name: 'Black Panther', alter: 'T\'Challa', wave: 'Core & Wave 1', team: 'Avenger Wakanda King', aspect: 'protection', cardCode: '01040a' },
             { id: 'captain-america', name: 'Captain America', alter: 'Steve Rogers', wave: 'Core & Wave 1', team: 'Avenger SHIELD Soldier', aspect: 'leadership', cardCode: '03001a' },
-            { id: 'ms-marvel', name: 'Ms. Marvel', alter: 'Kamala Khan', wave: 'Core & Wave 1', team: 'Champion Inhuman Civilian', aspect: 'protection', cardCode: '05001a' },
-            { id: 'thor', name: 'Thor', alter: 'Odinson', wave: 'Core & Wave 1', team: 'Avenger Asgardian', aspect: 'aggression', cardCode: '06001a' },
+            { id: 'ms-marvel', name: 'Ms. Marvel', alter: 'Kamala Khan', wave: 'Core & Wave 1', team: 'Champion Inhuman', aspect: 'protection', cardCode: '05001a' },
+            { id: 'thor', name: 'Thor', alter: 'Odinson', wave: 'Core & Wave 1', team: 'Asgard Avenger', aspect: 'aggression', cardCode: '06001a' },
             { id: 'black-widow', name: 'Black Widow', alter: 'Natasha Romanoff', wave: 'Core & Wave 1', team: 'Avenger SHIELD Spy', aspect: 'justice', cardCode: '08001a' },
             { id: 'doctor-strange', name: 'Doctor Strange', alter: 'Stephen Strange', wave: 'Core & Wave 1', team: 'Avenger Mystic', aspect: 'leadership', cardCode: '09001a' },
             { id: 'hulk', name: 'Hulk', alter: 'Bruce Banner', wave: 'Core & Wave 1', team: 'Avenger Gamma Genius', aspect: 'aggression', cardCode: '10001a' },
@@ -629,7 +631,7 @@
             { id: 'hawkeye', name: 'Hawkeye', alter: 'Clint Barton', wave: 'Red Skull & Wave 2', team: 'Avenger SHIELD', aspect: 'leadership', cardCode: '04001a' },
             { id: 'spider-woman', name: 'Spider-Woman', alter: 'Jessica Drew', wave: 'Red Skull & Wave 2', team: 'Avenger SHIELD Spy', aspect: 'justice', cardCode: '04031a' },
             { id: 'ant-man', name: 'Ant-Man', alter: 'Scott Lang', wave: 'Red Skull & Wave 2', team: 'Avenger Giant Tiny Civilian', aspect: 'leadership', cardCode: '12001a' },
-            { id: 'wasp', name: 'Wasp', alter: 'Nadia van Dyne', wave: 'Red Skull & Wave 2', team: 'Avenger Genius Giant Tiny Civilian', aspect: 'aggression', cardCode: '13001a' },
+            { id: 'wasp', name: 'Wasp', alter: 'Nadia van Dyne', wave: 'Red Skull & Wave 2', team: 'Avenger Genius Giant Tiny', aspect: 'aggression', cardCode: '13001a' },
             { id: 'quicksilver', name: 'Quicksilver', alter: 'Pietro Maximoff', wave: 'Red Skull & Wave 2', team: 'Avenger', aspect: 'protection', cardCode: '14001a' },
             { id: 'scarlet-witch', name: 'Scarlet Witch', alter: 'Wanda Maximoff', wave: 'Red Skull & Wave 2', team: 'Avenger Mystic', aspect: 'justice', cardCode: '15001a' },
 
@@ -645,14 +647,14 @@
             // Mad Titan's Shadow & Wave 4
             { id: 'spectrum', name: 'Spectrum', alter: 'Monica Rambeau', wave: 'Mad Titan\'s Shadow', team: 'Avenger Aerial Civilian', aspect: 'leadership', cardCode: '21001a' },
             { id: 'adam-warlock', name: 'Adam Warlock', alter: 'Adam Warlock', wave: 'Mad Titan\'s Shadow', team: 'Guardian Mystic', aspect: 'leadership', cardCode: '21031a' },
-            { id: 'war-machine', name: 'War Machine', alter: 'James Rhodes', wave: 'Mad Titan\'s Shadow', team: 'Avenger Aerial SHIELD Soldier', aspect: 'leadership', cardCode: '23001a' },
+            { id: 'war-machine', name: 'War Machine', alter: 'James Rhodes', wave: 'Mad Titan\'s Shadow', team: 'Avenger SHIELD Soldier', aspect: 'leadership', cardCode: '23001a' },
             { id: 'vision', name: 'Vision', alter: 'Vision', wave: 'Mad Titan\'s Shadow', team: 'Avenger Android', aspect: 'protection', cardCode: '26001a' },
-            { id: 'valkyrie', name: 'Valkyrie', alter: 'Brunnhilde', wave: 'Mad Titan\'s Shadow', team: 'Asgardian Avenger Aerial', aspect: 'aggression', cardCode: '25001a' },
+            { id: 'valkyrie', name: 'Valkyrie', alter: 'Brunnhilde', wave: 'Mad Titan\'s Shadow', team: 'Asgard Avenger', aspect: 'aggression', cardCode: '25001a' },
 
             // Sinister Motives & Web-Warriors
             { id: 'ghost-spider', name: 'Ghost-Spider', alter: 'Gwen Stacy', wave: 'Sinister Motives', team: 'Web-Warrior Civilian', aspect: 'protection', cardCode: '27001a' },
             { id: 'miles-morales', name: 'Spider-Man', alter: 'Miles Morales', wave: 'Sinister Motives', team: 'Web-Warrior Champion Civilian', aspect: 'justice', cardCode: '27030a' },
-            { id: 'nova', name: 'Nova', alter: 'Sam Alexander', wave: 'Sinister Motives', team: 'Champion Aerial Civilian Space', aspect: 'aggression', cardCode: '28001a' },
+            { id: 'nova', name: 'Nova', alter: 'Sam Alexander', wave: 'Sinister Motives', team: 'Champion Civilian', aspect: 'aggression', cardCode: '28001a' },
             { id: 'ironheart', name: 'Ironheart', alter: 'Riri Williams', wave: 'Sinister Motives', team: 'Champion Aerial Genius', aspect: 'leadership', cardCode: '29001a' },
             { id: 'spider-ham', name: 'Spider-Ham', alter: 'Peter Porker', wave: 'Sinister Motives', team: 'Web-Warrior Cartoon', aspect: 'justice', cardCode: '30001a' },
             { id: 'spdr', name: 'SP//dr', alter: 'Peni Parker', wave: 'Sinister Motives', team: 'Web-Warrior Pilot', aspect: 'protection', cardCode: '31001a' },
@@ -692,16 +694,18 @@
             { id: 'winter-soldier', name: 'Winter Soldier', alter: 'Bucky Barnes', wave: 'Agents of SHIELD', team: 'Avenger SHIELD Soldier', aspect: 'aggression', cardCode: '54001a' },
 
             // Civil War Wave
-            { id: 'tigra', name: 'Tigra', alter: 'Greer Grant Nelson', wave: 'Civil War', team: 'Avenger Civilian', aspect: 'aggression', cardCode: '56001a' },
+            { id: 'tigra', name: 'Tigra', alter: 'Greer Grant Nelson', wave: 'Civil War', team: 'Avenger Police', aspect: 'aggression', cardCode: '56001a' },
             { id: 'hulkling', name: 'Hulkling', alter: 'Teddy Altman', wave: 'Civil War', team: 'Avenger Kree Skrull', aspect: 'protection', cardCode: '56029a' },
-            { id: 'wonder-man', name: 'Wonder Man', alter: 'Simon Williams', wave: 'Civil War', team: 'Avenger Civilian', aspect: 'aggression', cardCode: '58001a' },
-            { id: 'hercules', name: 'Hercules', alter: 'Hercules', wave: 'Civil War', team: 'Avenger Olympus God', aspect: 'aggression', cardCode: '59001a' },         
+            { id: 'wonder-man', name: 'Wonder Man', alter: 'Simon Williams', wave: 'Civil War', team: 'Avenger Aerial Civilian', aspect: 'aggression', cardCode: '58001a' },
+            { id: 'hercules', name: 'Hercules', alter: 'Hercules', wave: 'Civil War', team: 'Avenger Olympus', aspect: 'aggression', cardCode: '59001a' },         
             
             // Fear No Evil & Street Level
-            { id: 'daredevil', name: 'Daredevil', alter: 'Matt Murdock', wave: 'Fear No Evil', team: 'Defender Attorney', aspect: 'justice', cardCode: '60001a' },
-            { id: 'echo', name: 'Echo', alter: 'Maya Lopez', wave: 'Fear No Evil', team: 'Defender Civilian', aspect: 'protection', cardCode: '60037a' },
+            { id: 'daredevil', name: 'Daredevil', alter: 'Matt Murdock', wave: 'Fear No Evil', team: 'Defender Martial-Artist Attorney', aspect: 'justice', cardCode: '60001a' },
+            { id: 'echo', name: 'Echo', alter: 'Maya Lopez', wave: 'Fear No Evil', team: 'Defender Martial-Artist Civilian', aspect: 'protection', cardCode: '60037a' },
             { id: 'jessica-jones', name: 'Jessica Jones', alter: 'Jessica Jones', wave: 'Fear No Evil', team: 'Defender Civilian', aspect: 'justice', cardCode: '61001a' },
-            { id: 'luke-cage', name: 'Luke Cage', alter: 'Luke Cage', wave: 'Fear No Evil', team: 'Defender Civilian', aspect: 'protection', cardCode: '62001a' }
+            { id: 'luke-cage', name: 'Luke Cage', alter: 'Luke Cage', wave: 'Fear No Evil', team: 'Defender Civilian', aspect: 'protection', cardCode: '62001a' },
+            { id: 'iron-fist', name: 'Iron Fist', alter: 'Danny Rand', wave: 'Fear No Evil', team: 'Defender Martial-Artist K\'un-Lun Civilian', aspect: 'protection', cardCode: '63001a' },
+            { id: 'elektra', name: 'Elektra', alter: 'Elektra Natchios', wave: 'Fear No Evil', team: 'Defender Martial-Artist Assassin', aspect: 'aggression', cardCode: '64001a' }
         ];
 
         let unrankedPool = [...masterHeroPool];
