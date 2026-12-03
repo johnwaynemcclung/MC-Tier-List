@@ -90,6 +90,21 @@
             text-shadow: 0 1px 3px rgba(0,0,0,0.8);
         }
 
+        .error-report-link {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 0.78rem;
+            color: var(--accent-gold);
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.2s ease;
+        }
+
+        .error-report-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
         .controls-group {
             display: flex;
             gap: 10px;
@@ -517,9 +532,11 @@
             <div class="title-group">
                 <h1>TIER LIST MAKER</h1>
                 <p>Hero Pool & Deck-Building Reference Evaluator</p>
+                <a class="error-report-link" href="mailto:mcdeckdiscussions@gmail.com?subject=Heroes%20Tier%20List%20-%20Card%20or%20Image%20Report" onclick="copyReportEmail(event, this)">✉️ Spot an error or missing card? Report it here (mcdeckdiscussions@gmail.com)</a>
             </div>
         </div>
         <div class="controls-group">
+            <a href="allies.html" style="text-decoration:none;"><button style="background-color:#1f3a5f;border-color:#3a68a8;">🛡️ Switch to Allies Tier List</button></a> 
             <button onclick="addTierRow()">+ Add Tier</button>
             <button onclick="saveListToStorage()">💾 Save Layout</button>
             <button onclick="loadListFromStorage()">📂 Load Layout</button>
@@ -718,6 +735,20 @@
                 menu.style.display = 'none';
             });
         });
+
+        function copyReportEmail(e, linkEl) {
+            const email = 'mcdeckdiscussions@gmail.com';
+            if (navigator.clipboard && window.isSecureContext) {
+                e.preventDefault();
+                navigator.clipboard.writeText(email).then(() => {
+                    const originalText = linkEl.innerHTML;
+                    linkEl.innerHTML = `✅ Copied <strong>${email}</strong> to clipboard!`;
+                    setTimeout(() => {
+                        linkEl.innerHTML = originalText;
+                    }, 3000);
+                });
+            }
+        }
 
         function renderAll() {
             renderTierBoard();
