@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YPPZ7N0DMW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-YPPZ7N0DMW');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Champions - Allies Tier List Maker</title>
+    <style>
+        :root {
+            --bg-primary: #12141d;
+            --bg-secondary: #1a1d28;
+            --bg-card: #25293a;
+            --text-main: #f0f2f8;
+            --text-muted: #9aa1b9;
+            --accent-red: #e62429;
+            --accent-gold: #ffd700;
+            --border-color: #33384f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        /* Header Container with Full Background Graphic */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 24px 28px;
+            border-bottom: 2px solid var(--border-color);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(18, 20, 29, 0.92) 0%, rgba(26, 29, 40, 0.85) 50%, rgba(18, 20, 29, 0.95) 100%),
+                        radial-gradient(circle at 20% 50%, rgba(43, 76, 126, 0.35) 0%, transparent 60%);
+            background-color: var(--bg-secondary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            z-index: 2;
+        }
+
+        .banner-art-svg {
+            height: 60px;
+            width: auto;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
+        }
+
+        .title-group h1 {
+            font-size: 1.7rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .title-group p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .error-report-link {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 0.78rem;
+            color: var(--accent-gold);
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.2s ease;
+        }
+
+        .error-report-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .controls-group {
+            display: flex;
+            gap: 10px;
+            z-index: 2;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .controls-group a {
+            text-decoration: none;
+        }
+
+        button {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background-color: var(--accent-red);
+            border-color: var(--accent-red);
+            color: white;
+        }
+
+        .btn-switch-app {
+            background-color: #1f3a5f;
+            border-color: #3a68a8;
+        }
+
+        .btn-switch-app:hover {
+            background-color: #2b5288;
+            border-color: #5588cc;
+        }
+
+        /* Global Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-secondary);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filter-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-stats {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.3);
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .clear-filter-btn {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            background-color: rgba(230, 36, 41, 0.2);
+            border-color: rgba(230, 36, 41, 0.5);
+        }
+
+        /* Tier Board */
+        #tier-board {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 28px;
+            background-color: var(--bg-secondary);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tier-row {
+            display: flex;
+            min-height: 95px;
+            background-color: rgba(0, 0, 0, 0.25);
+            border-radius: 6px;
+            overflow: visible !important;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: auto !important;
+            position: relative;
+        }
+
+        .tier-header {
+            width: 200px;
+            min-width: 150px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #111111;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
+            padding: 8px 12px;
+            position: relative;
+            line-height: 1.2;
+            flex-shrink: 0;
+            border-top-left-radius: 6px;
+            border-bottom-left-radius: 6px;
+        }
+
+        .tier-header-text {
+            flex-grow: 1;
+            text-align: center;
+            cursor: pointer;
+            word-wrap: break-word;
+            padding-right: 4px;
+        }
+
+        .tier-match-count {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        .color-picker-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+            border: 1px solid rgba(0,0,0,0.2);
+            transition: background 0.15s ease;
+        }
+
+        .color-picker-btn:hover {
+            background: rgba(255,255,255,0.6);
+        }
+
+        .tier-color-input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+        }
+
+        .tier-dropzone {
+            flex-grow: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px;
+            align-items: center;
+            min-height: 95px;
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        .tier-actions {
+            width: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            background-color: rgba(0,0,0,0.4);
+            flex-shrink: 0;
+            border-top-right-radius: 6px;
+            border-bottom-right-radius: 6px;
+        }
+
+        .tier-actions button {
+            padding: 2px 4px;
+            font-size: 0.75rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+        }
+
+        .tier-actions button:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Ally Cards */
+        .hero-card {
+            width: 65px;
+            height: 85px;
+            background-color: var(--bg-card);
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: grab;
+            user-select: none;
+            border: 2px solid var(--border-color);
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+            transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.2s ease, filter 0.2s ease;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .hero-card:active {
+            cursor: grabbing;
+        }
+
+        /* Aspect-colored subtle border indicators */
+        .hero-card.aspect-aggression { border-color: #9e3636; }
+        .hero-card.aspect-justice { border-color: #9e8a36; }
+        .hero-card.aspect-leadership { border-color: #36629e; }
+        .hero-card.aspect-protection { border-color: #369e52; }
+        .hero-card.aspect-basic { border-color: #6c738a; }
+        .hero-card.aspect-pool { border-color: #8a369e; }
+
+        /* Spotlight Filtering States on the Tier Board */
+        .hero-card.filter-dimmed {
+            opacity: 0.18;
+            filter: grayscale(85%);
+        }
+
+        .hero-card.filter-highlighted {
+            border-color: var(--accent-gold) !important;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.55);
+        }
+
+        .hero-card.filter-hidden {
+            display: none !important;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            pointer-events: none;
+        }
+
+        .hero-fallback {
+            padding: 4px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .hero-name {
+            font-size: 0.65rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .hero-alter {
+            font-size: 0.55rem;
+            color: var(--text-muted);
+        }
+
+        .hero-badge {
+            align-self: flex-start;
+            font-size: 0.5rem;
+            padding: 1px 3px;
+            border-radius: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Aspect Theme Colors */
+        .badge-leadership { background: #2b4c7e; color: #9cc2ff; }
+        .badge-aggression { background: #7e2b2b; color: #ff9c9c; }
+        .badge-justice { background: #7e6f2b; color: #ffe89c; }
+        .badge-protection { background: #2b7e41; color: #9cffa8; }
+        .badge-basic { background: #4a5064; color: #e2e6f3; }
+        .badge-pool { background: #6a2b7e; color: #e99cff; }
+
+        /* Pool Area */
+        .pool-container {
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            height: auto !important;
+        }
+
+        .pool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pool-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .instruction-badge {
+            background-color: rgba(255, 215, 0, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        input[type="text"], select {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 6px 10px;
+            border-radius: 4px;
+            outline: none;
+            font-size: 0.85rem;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent-red);
+        }
+
+        .hero-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 120px;
+            padding: 8px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        /* Right-Click Custom Context Menu */
+        #context-menu {
+            position: absolute;
+            display: none;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+            z-index: 10000;
+            min-width: 180px;
+            overflow: hidden;
+            padding: 4px 0;
+        }
+
+        .context-item {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.15s ease;
+        }
+
+        .context-item:hover {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        .context-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 4px 0;
+        }
+
+        .context-color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* Ally Card Hover Enlargement (200% with 0.4s Delay) */
+        .hero-card {
+          transition: transform 0.15s ease-in-out, z-index 0.15s ease-in-out, opacity 0.2s ease, filter 0.2s ease;
+          transition-delay: 0s;
+          transform-origin: center center;
+        }
+
+        .hero-card:hover {
+          transform: scale(2.0);
+          transition-delay: 0.4s;
+          z-index: 9999 !important;
+          opacity: 1 !important;
+          filter: none !important;
+          border-color: #ffffff !important;
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+        }    
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <div class="header-left">
+            <svg class="banner-art-svg" viewBox="0 0 355 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="5" width="125" height="50" rx="3" fill="#E62429"/>
+                <text x="67.5" y="41" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Impact, Arial" font-weight="900" font-size="34" fill="#FFFFFF" text-anchor="middle" letter-spacing="-1">MARVEL</text>
+                <text x="142" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Impact, Arial" font-weight="800" font-size="22" fill="#FFFFFF" letter-spacing="0.8">CHAMPIONS</text>
+                <text x="142" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial" font-weight="700" font-size="10" fill="#9AA1B9" letter-spacing="1.8">THE CARD GAME</text>
+            </svg>
+            <div class="title-group">
+                <h1>ALLIES TIER LIST MAKER</h1>
+                <p>Aspect & Basic Ally Deck-Building Evaluator</p>
+                <a class="error-report-link" href="mailto:mcdeckdiscussions@gmail.com?subject=Allies%20Tier%20List%20-%20Card%20or%20Image%20Report" onclick="copyReportEmail(event, this)">✉️ Spot an error or missing card? Report it here (mcdeckdiscussions@gmail.com)</a>
+            </div>
+        </div>
+        <div class="controls-group">
+            <a href="index.html"><button class="btn-switch-app">🦸 Switch to Heroes Tier List</button></a>
+            <button onclick="addTierRow()">+ Add Tier</button>
+            <button onclick="saveListToStorage()">💾 Save Layout</button>
+            <button onclick="loadListFromStorage()">📂 Load Layout</button>
+            <button onclick="resetBoard()">Reset</button>
+        </div>
+    </div>
+
+    <!-- Unified Filter & Tier Spotlight Bar -->
+    <div class="filter-bar">
+        <div class="filter-bar-left">
+            <span class="filter-label">🔍 Filter & Spotlight:</span>
+            <input type="text" id="search-input" placeholder="Search ally..." oninput="applyFilters()">
+            
+            <select id="aspect-filter" onchange="applyFilters()">
+                <option value="ALL">All Aspects (Incl. Basic)</option>
+                <option value="aggression">Aggression</option>
+                <option value="justice">Justice</option>
+                <option value="leadership">Leadership</option>
+                <option value="protection">Protection</option>
+                <option value="basic">Basic (Gray)</option>
+                <option value="pool">'Pool</option>
+            </select>
+
+            <select id="cost-filter" onchange="applyFilters()">
+                <option value="ALL">All Costs</option>
+                <option value="0">Cost: 0</option>
+                <option value="1">Cost: 1</option>
+                <option value="2">Cost: 2</option>
+                <option value="3">Cost: 3</option>
+                <option value="4">Cost: 4</option>
+                <option value="5+">Cost: 5+</option>
+            </select>
+
+            <select id="trait-filter" onchange="applyFilters()">
+                <option value="ALL">All Printed Traits</option>
+                <option value="Aerial">Aerial</option>
+                <option value="Agent of Atlas">Agent of Atlas</option>
+                <option value="Android">Android</option>
+                <option value="Asgard">Asgard</option>
+                <option value="Atlantis">Atlantis</option>
+                <option value="Avenger">Avenger</option>
+                <option value="Champion">Champion</option>
+                <option value="Cyborg">Cyborg</option>
+                <option value="Deadpool Corps">Deadpool Corps</option>
+                <option value="Defender">Defender</option>
+                <option value="Dora Milaje">Dora Milaje</option>
+                <option value="Eternal">Eternal</option>
+                <option value="Gamma">Gamma</option>
+                <option value="Genius">Genius</option>
+                <option value="Giant">Giant</option>
+                <option value="Guardian">Guardian</option>
+                <option value="Hero for Hire">Hero for Hire</option>
+                <option value="Hydra">Hydra</option>
+                <option value="Kree">Kree</option>
+                <option value="Martial Artist">Martial Artist</option>
+                <option value="Morlock">Morlock</option>
+                <option value="Mutant">Mutant</option>
+                <option value="Mystic">Mystic</option>
+                <option value="Olympus">Olympus</option>
+                <option value="Psionic">Psionic</option>
+                <option value="SHIELD">S.H.I.E.L.D.</option>
+                <option value="Soldier">Soldier</option>
+                <option value="Spy">Spy</option>
+                <option value="Vampire">Vampire</option>
+                <option value="Wakanda">Wakanda</option>
+                <option value="Web-Warrior">Web-Warrior</option>
+                <option value="X-Factor">X-Factor</option>
+                <option value="X-Force">X-Force</option>
+                <option value="X-Men">X-Men</option>
+            </select>
+
+            <select id="board-filter-mode" onchange="applyFilters()" title="Choose how non-matching allies appear on the tier board">
+                <option value="SPOTLIGHT">Board Mode: Spotlight (Dim Others)</option>
+                <option value="HIDE">Board Mode: Hide Non-Matching</option>
+                <option value="POOL_ONLY">Board Mode: Filter Unranked Pool Only</option>
+            </select>
+
+            <button class="clear-filter-btn" id="clear-filters-btn" style="display:none;" onclick="clearFilters()">✕ Clear Filters</button>
+        </div>
+
+        <div class="filter-stats" id="filter-stats">Showing all allies</div>
+    </div>
+
+    <!-- Tier List Board -->
+    <div id="tier-board"></div>
+
+    <!-- Unranked Ally Pool -->
+    <div class="pool-container">
+        <div class="pool-header">
+            <div class="pool-title-group">
+                <h3>Unranked Allies (<span id="pool-count">0</span>)</h3>
+                <span class="instruction-badge">💡 Drag & drop or right-click ally to select tier</span>
+            </div>
+        </div>
+        <div id="hero-pool" class="hero-pool tier-dropzone" ondrop="handleDrop(event)" ondragover="handleDragOver(event)"></div>
+    </div>
+
+    <!-- Custom Right-Click Context Menu -->
+    <div id="context-menu"></div>
+
+    <script>
+        let tiers = [
+            { id: 'tier-1', label: 'Top-Tier Staples', color: '#de1bce', heroes: [] },
+            { id: 'tier-2', label: 'Strong & Reliable', color: '#28e256', heroes: [] },
+            { id: 'tier-3', label: 'Solid / Archetype Fit', color: '#e4f312', heroes: [] },
+            { id: 'tier-4', label: 'Situational', color: '#00fffb', heroes: [] },
+            { id: 'tier-5', label: 'Avoid', color: '#ea331f', heroes: [] }
+        ];
+
+        let selectedHeroForContext = null;
+
+        // Deck-Building Ally Pool (Core Set through Wave 11)
+        const masterAllyPool = [
+            // Basic Allies
+            { id: 'mockingbird-basic', name: 'Mockingbird', subtitle: 'Bobbi Morse', aspect: 'basic', cost: 3, traits: 'SHIELD Spy', cardCode: '01083' },
+            { id: 'nick-fury-basic', name: 'Nick Fury', subtitle: 'Nick Fury', aspect: 'basic', cost: 4, traits: 'SHIELD Spy', cardCode: '01084' },
+            { id: 'war-machine-basic', name: 'War Machine', subtitle: 'James Rhodes', aspect: 'basic', cost: 4, traits: 'Avenger SHIELD', cardCode: '04020' },
+            { id: 'ironheart-basic', name: 'Ironheart', subtitle: 'Riri Williams', aspect: 'basic', cost: 2, traits: 'Champion', cardCode: '13018' },
+            { id: 'miles-morales-basic', name: 'Spider-Man (Miles Morales)', subtitle: 'Miles Morales', aspect: 'basic', cost: 3, traits: 'Champion', cardCode: '13019' },
+            { id: 'rocket-raccoon-basic', name: 'Rocket Raccoon', subtitle: 'Rocket', aspect: 'basic', cost: 3, traits: 'Guardian', cardCode: '16019' },
+            { id: 'groot-basic', name: 'Groot', subtitle: 'Groot', aspect: 'basic', cost: 3, traits: 'Guardian', cardCode: '16047' },
+            { id: 'cosmo-basic', name: 'Cosmo', subtitle: 'Cosmo', aspect: 'basic', cost: 2, traits: 'Guardian', cardCode: '17020' },
+            { id: 'drax-basic', name: 'Drax', subtitle: 'Arthur Douglas', aspect: 'basic', cost: 3, traits: 'Guardian', cardCode: '18019' },
+            { id: 'gamora-basic', name: 'Gamora', subtitle: 'Gamora', aspect: 'basic', cost: 3, traits: 'Guardian', cardCode: '19020' },
+            { id: 'star-lord-basic', name: 'Star-Lord', subtitle: 'Peter Quill', aspect: 'basic', cost: 2, traits: 'Guardian', cardCode: '20016' },
+            { id: 'blade-basic', name: 'Blade', subtitle: 'Eric Brooks', aspect: 'basic', cost: 1, traits: 'Avenger Vampire', cardCode: '21019' },
+            { id: 'martinex-basic', name: 'Martinex', subtitle: 'Martinex T\'Naga', aspect: 'basic', cost: 3, traits: 'Guardian', cardCode: '21065' },
+            { id: 'machine-man-basic', name: 'Machine Man', subtitle: 'Aaron Stack', aspect: 'basic', cost: 2, traits: 'Android', cardCode: '26022' },
+            { id: 'spider-man-hobie-basic', name: 'Spider-Man (Hobie Brown)', subtitle: 'Hobie Brown', aspect: 'basic', cost: 3, traits: 'Web-Warrior', cardCode: '27017' },
+            { id: 'agent-13-basic', name: 'Agent 13', subtitle: 'Sharon Carter', aspect: 'basic', cost: 4, traits: 'SHIELD Spy', cardCode: '27046' },
+            { id: 'dum-dum-dugan-basic', name: 'Dum Dum Dugan', subtitle: 'Timothy Dugan', aspect: 'basic', cost: 5, traits: 'SHIELD Soldier', cardCode: '27047' },
+            { id: 'ghost-spider-basic', name: 'Ghost-Spider', subtitle: 'Gwen Stacy', aspect: 'basic', cost: 3, traits: 'Web-Warrior', cardCode: '27048' },
+            { id: 'spider-man-web-basic', name: 'Spider-Man (Peter Parker)', subtitle: 'Peter Parker', aspect: 'basic', cost: 3, traits: 'Web-Warrior', cardCode: '27049' },
+            { id: 'moon-girl-basic', name: 'Moon Girl', subtitle: 'Lunella Lafayette', aspect: 'basic', cost: 3, traits: 'Champion Genius', cardCode: '28018' },
+            { id: 'snowguard-basic', name: 'Snowguard', subtitle: 'Amka Aliyak', aspect: 'basic', cost: 4, traits: 'Champion', cardCode: '29023' },
+            { id: 'vivian-basic', name: 'Vivian', subtitle: 'Vivian', aspect: 'basic', cost: 2, traits: 'Aerial Android Champion', cardCode: '29024' },
+            { id: 'scarlet-spider-kaine-basic', name: 'Scarlet Spider (Kaine)', subtitle: 'Kaine', aspect: 'basic', cost: 4, traits: 'Web-Warrior', cardCode: '30020' },
+            { id: 'spider-man-otto-basic', name: 'Spider-Man (Otto Octavius)', subtitle: 'Otto Octavius', aspect: 'basic', cost: 2, traits: 'Web-Warrior', cardCode: '31022' },
+            { id: 'professor-x-basic', name: 'Professor X', subtitle: 'Charles Xavier', aspect: 'basic', cost: 3, traits: 'Psionic X-Men', cardCode: '32019' },
+            { id: 'angel-basic', name: 'Angel', subtitle: 'Warren Worthington III', aspect: 'basic', cost: 3, traits: 'Aerial X-Men', cardCode: '33019' },
+            { id: 'forge-basic', name: 'Forge', subtitle: 'Forge', aspect: 'basic', cost: 2, traits: 'X-Men', cardCode: '36022' },
+            { id: 'deathlok-basic', name: 'Deathlok', subtitle: 'Unit L17', aspect: 'basic', cost: 4, traits: 'Cyborg X-Force', cardCode: '40025' },
+            { id: 'hope-summers-basic', name: 'Hope Summers', subtitle: 'Hope Summers', aspect: 'basic', cost: 4, traits: 'X-Force', cardCode: '40204' },
+            { id: 'pete-wisdom-basic', name: 'Pete Wisdom', subtitle: 'Pete Wisdom', aspect: 'basic', cost: 4, traits: 'X-Force', cardCode: '41018' },
+            { id: 'legion-basic', name: 'Legion', subtitle: 'David Haller', aspect: 'basic', cost: 3, traits: 'Psionic X-Men', cardCode: '45020' },
+            { id: 'marrow-basic', name: 'Marrow', subtitle: 'Sarah', aspect: 'basic', cost: 2, traits: 'X-Force', cardCode: '45021' },
+            { id: 'shadowcat-basic', name: 'Shadowcat', subtitle: 'Kitty Pryde', aspect: 'basic', cost: 3, traits: 'X-Men', cardCode: '46019' },
+            { id: 'beak-basic', name: 'Beak', subtitle: 'Barnell Bohusk', aspect: 'basic', cost: 2, traits: 'X-Men', cardCode: '46020' },
+            { id: 'synch-basic', name: 'Synch', subtitle: 'Everett Thomas', aspect: 'basic', cost: 3, traits: 'X-Men', cardCode: '47018' },
+            { id: 'grant-ward-basic', name: 'Grant Ward', subtitle: 'Grant Ward', aspect: 'basic', cost: 0, traits: 'SHIELD Spy', cardCode: '50022' },
+            { id: 'melinda-may-basic', name: 'Melinda May', subtitle: 'Melinda May', aspect: 'basic', cost: 4, traits: 'SHIELD Spy', cardCode: '50023' },
+            { id: 'nick-fury-sr-basic', name: 'Nick Fury, Sr.', subtitle: 'Nick Fury, Sr.', aspect: 'basic', cost: 4, traits: 'SHIELD Soldier', cardCode: '50054' },
+            { id: 'aneka-basic', name: 'Aneka', subtitle: 'Aneka', aspect: 'basic', cost: 3, traits: 'Dora Milaje Wakanda', cardCode: '51022' },
+            { id: 'ayo-basic', name: 'Ayo', subtitle: 'Ayo', aspect: 'basic', cost: 3, traits: 'Dora Milaje Wakanda', cardCode: '51023' },
+            { id: 'okoye-basic', name: 'Okoye', subtitle: 'Okoye', aspect: 'basic', cost: 4, traits: 'Dora Milaje Wakanda', cardCode: '51024' },
+            { id: 'madame-web-basic', name: 'Madame Web', subtitle: 'Julia Carpenter', aspect: 'basic', cost: 3, traits: 'Web-Warrior', cardCode: '52021' },
+            { id: 'yellow-jacket-basic', name: 'Yellow Jacket', subtitle: 'Hank Pym', aspect: 'basic', cost: 3, traits: 'Avenger', cardCode: '56019' },
+            { id: 'iron-lad-basic', name: 'Iron Lad', subtitle: 'Nathaniel Richards', aspect: 'basic', cost: 2, traits: 'Avenger', cardCode: '56052' },
+            { id: 'swordsman-basic', name: 'Swordsman', subtitle: 'Jacques Duquesne', aspect: 'basic', cost: 4, traits: 'Avenger', cardCode: '58022' },
+            { id: 'gilgamesh-basic', name: 'Gilgamesh', subtitle: '', aspect: 'basic', cost: 3, traits: 'Eternal', cardCode: '59025' },
+            { id: 'hellcat-basic', name: 'Hellcat', subtitle: 'Patsy Walker', aspect: 'basic', cost: 4, traits: 'Defender Martial Artist', cardCode: '61025' },
+            { id: 'luke-cage-basic', name: 'Luke Cage', subtitle: 'Luke Cage', aspect: 'basic', cost: 4, traits: 'Defender Hero for Hire', cardCode: '62017', customImgUrl: 'https://hallofheroeslcg.com/wp-content/uploads/2026/08/17.png?strip=info&w=300' },
+            { id: 'hulk-basic', name: 'Hulk', subtitle: 'Bruce Banner', aspect: 'basic', cost: 4, traits: 'Defender Gamma', cardCode: '62020' },
+            { id: 'she-hulk-basic', name: 'She-Hulk', subtitle: 'Jennifer Walters', aspect: 'basic', cost: 4, traits: 'Defender Gamma', cardCode: '62021' },
+            { id: 'stone-basic', name: 'Stone', subtitle: '', aspect: 'basic', cost: 3, traits: 'Martial Artist', cardCode: '63022', customImgUrl: 'https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-16-32-screenshot.png?strip=info&w=1457' },
+            { id: 'colleen-wing-basic', name: 'Colleen Wing', subtitle: 'Colleen Wing', aspect: 'basic', cost: 3, traits: 'Defender Hero for Hire', cardCode: '64021', customImgUrl: 'https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-11-38-screenshot.png?strip=info&w=1409' },
+
+            // Aggression Allies
+            { id: 'hulk-aggression', name: 'Hulk', subtitle: 'Bruce Banner', aspect: 'aggression', cost: 2, traits: 'Avenger Gamma', cardCode: '01050' },
+            { id: 'tigra-aggression', name: 'Tigra', subtitle: 'Greer Grant Nelson', aspect: 'aggression', cost: 3, traits: 'Avenger', cardCode: '01051' },
+            { id: 'hercules-aggression', name: 'Hercules', subtitle: 'Hercules', aspect: 'aggression', cost: 6, traits: 'Avenger Olympus', cardCode: '06011' },
+            { id: 'valkyrie-aggression', name: 'Valkyrie', subtitle: 'Brunnhilde', aspect: 'aggression', cost: 3, traits: 'Asgard Avenger', cardCode: '06012' },
+            { id: 'spider-girl-aggression', name: 'Spider-Girl', subtitle: 'Anya Corazon', aspect: 'aggression', cost: 2, traits: 'Avenger', cardCode: '04040' },
+            { id: 'brawn-aggression', name: 'Brawn', subtitle: 'Amadeus Cho', aspect: 'aggression', cost: 3, traits: 'Champion Gamma', cardCode: '10011' },
+            { id: 'thor-jane-aggression', name: 'Thor (Jane Foster)', subtitle: 'Jane Foster', aspect: 'aggression', cost: 4, traits: 'Asgard Avenger', cardCode: '13011' },
+            { id: 'bug-aggression', name: 'Bug', subtitle: 'Bug', aspect: 'aggression', cost: 2, traits: 'Guardian', cardCode: '16040' },
+            { id: 'angela-aggression', name: 'Angela', subtitle: 'Aldrif Odinsdottir', aspect: 'aggression', cost: 0, traits: 'Asgard Guardian', cardCode: '18011' },
+            { id: 'marvel-boy-aggression', name: 'Marvel Boy', subtitle: 'Noh-Varr', aspect: 'aggression', cost: 2, traits: 'Guardian Kree', cardCode: '21041' },
+            { id: 'thor-aggression', name: 'Thor (Odinson)', subtitle: 'Odinson', aspect: 'aggression', cost: 3, traits: 'Asgard Avenger', cardCode: '25013' },
+            { id: 'throg-aggression', name: 'Throg', subtitle: 'Puddlegulp', aspect: 'aggression', cost: 2, traits: 'Asgard Guardian', cardCode: '25014' },
+            { id: 'wolverine-aggression', name: 'Wolverine', subtitle: 'Logan', aspect: 'aggression', cost: 4, traits: 'X-Men', cardCode: '32041' },
+            { id: 'magik-aggression', name: 'Magik', subtitle: 'Illyana Rasputin', aspect: 'aggression', cost: 3, traits: 'Mystic X-Men', cardCode: '32042' },
+            { id: 'dust-aggression', name: 'Dust', subtitle: 'Sooraya Qadir', aspect: 'aggression', cost: 3, traits: 'X-Men', cardCode: '33012' },
+            { id: 'psylocke-aggression', name: 'Psylocke', subtitle: 'Betsy Braddock', aspect: 'aggression', cost: 4, traits: 'Psionic X-Force', cardCode: '35013' },
+            { id: 'sunfire-aggression', name: 'Sunfire', subtitle: 'Shiro Yoshida', aspect: 'aggression', cost: 2, traits: 'Aerial X-Men', cardCode: '35014' },
+            { id: 'boom-boom-aggression', name: 'Boom Boom', subtitle: 'Tabitha Smith', aspect: 'aggression', cost: 3, traits: 'X-Force', cardCode: '43013' },
+            { id: 'rictor-aggression', name: 'Rictor', subtitle: 'Julio Richter', aspect: 'aggression', cost: 3, traits: 'X-Force', cardCode: '43014' },
+            { id: 'shatterstar-aggression', name: 'Shatterstar', subtitle: 'Gaveedra-Seven', aspect: 'aggression', cost: 4, traits: 'X-Force', cardCode: '43015' },
+            { id: 'tempus-aggression', name: 'Tempus', subtitle: 'Eva Bell', aspect: 'aggression', cost: 3, traits: 'X-Men', cardCode: '45042' },
+            { id: 'shark-girl-aggression', name: 'Shark-Girl', subtitle: 'Iara Dos Santos', aspect: 'aggression', cost: 2, traits: 'X-Men', cardCode: '46012' },
+            { id: 'glob-aggression', name: 'Glob', subtitle: 'Robert Herman', aspect: 'aggression', cost: 2, traits: 'X-Men', cardCode: '46013' },
+            { id: 'captain-america-aggression', name: 'Captain America', subtitle: 'Steve Rogers', aspect: 'aggression', cost: 4, traits: 'SHIELD', cardCode: '54012' },
+            { id: 'deathlok-aggression', name: 'Deathlok', subtitle: 'Henry Hayes', aspect: 'aggression', cost: 3, traits: 'Cyborg SHIELD', cardCode: '54013' },
+            { id: 'black-cat-aggression', name: 'Black Cat', subtitle: 'Felicia Hardy', aspect: 'aggression', cost: 3, traits: 'Defender', cardCode: '63014', customImgUrl: 'https://hallofheroeslcg.com/wp-content/uploads/2026/08/e14.png?strip=info&w=300' },
+            { id: 'shang-chi-aggression', name: 'Shang-Chi', subtitle: 'Zheng Shang-Chi', aspect: 'aggression', cost: 4, traits: 'Martial Artist', cardCode: '63015', customImgUrl: 'https://hallofheroeslcg.com/wp-content/uploads/2026/08/e15.png?strip=info&w=300' },
+
+            // Justice Allies
+            { id: 'daredevil-justice', name: 'Daredevil', subtitle: 'Matt Murdock', aspect: 'justice', cost: 4, traits: 'Defender', cardCode: '01058' },
+            { id: 'jessica-jones-justice', name: 'Jessica Jones', subtitle: 'Jessica Jones', aspect: 'justice', cost: 3, traits: 'Defender', cardCode: '01059' },
+            { id: 'agent-coulson-justice', name: 'Agent Coulson', subtitle: 'Phil Coulson', aspect: 'justice', cost: 3, traits: 'SHIELD', cardCode: '08011' },
+            { id: 'quake-justice', name: 'Quake', subtitle: 'Daisy Johnson', aspect: 'justice', cost: 2, traits: 'SHIELD', cardCode: '08012' },
+            { id: 'spider-man-justice', name: 'Spider-Man (Peter Parker)', subtitle: 'Peter Parker', aspect: 'justice', cost: 5, traits: 'Avenger', cardCode: '04045' },
+            { id: 'speed-justice', name: 'Speed', subtitle: 'Thomas Shepherd', aspect: 'justice', cost: 4, traits: 'Avenger', cardCode: '15010' },
+            { id: 'wiccan-justice', name: 'Wiccan', subtitle: 'William Kaplan', aspect: 'justice', cost: 2, traits: 'Avenger', cardCode: '15011' },
+            { id: 'jack-flag-justice', name: 'Jack Flag', subtitle: 'Jack Harrison', aspect: 'justice', cost: 4, traits: 'Guardian', cardCode: '20011' },
+            { id: 'quasar-justice', name: 'Quasar', subtitle: 'Phyla-Vell', aspect: 'justice', cost: 3, traits: 'Guardian Kree', cardCode: '21047' },
+            { id: 'eros-justice', name: 'Eros', subtitle: 'Eros', aspect: 'justice', cost: 2, traits: 'Guardian', cardCode: '22011' },
+            { id: 'wraith-justice', name: 'Wraith', subtitle: 'Zak-Del', aspect: 'justice', cost: 3, traits: 'Guardian', cardCode: '22012' },
+            { id: 'venom-justice', name: 'Venom', subtitle: 'Flash Thompson', aspect: 'justice', cost: 4, traits: 'Guardian', cardCode: '22013' },
+            { id: 'spider-woman-justice', name: 'Spider-Woman', subtitle: 'Jessica Drew', aspect: 'justice', cost: 3, traits: 'SHIELD Web-Warrior', cardCode: '27040' },
+            { id: 'lady-spider-justice', name: 'Lady Spider', subtitle: 'May Reilly', aspect: 'justice', cost: 4, traits: 'Web-Warrior', cardCode: '30012' },
+            { id: 'blindfold-justice', name: 'Blindfold', subtitle: 'Ruth Aldine', aspect: 'justice', cost: 3, traits: 'Psionic X-Men', cardCode: '33014' },
+            { id: 'banshee-justice', name: 'Banshee', subtitle: 'Sean Cassidy', aspect: 'justice', cost: 4, traits: 'Aerial X-Men', cardCode: '34014' },
+            { id: 'marvel-girl-justice', name: 'Marvel Girl', subtitle: 'Jean Grey', aspect: 'justice', cost: 3, traits: 'Psionic X-Men', cardCode: '34015' },
+            { id: 'bishop-justice', name: 'Bishop', subtitle: 'Lucas Bishop', aspect: 'justice', cost: 3, traits: 'X-Men', cardCode: '37011' },
+            { id: 'dazzler-justice', name: 'Dazzler', subtitle: 'Alison Blaire', aspect: 'justice', cost: 4, traits: 'X-Men', cardCode: '37012' },
+            { id: 'wolfsbane-justice', name: 'Wolfsbane', subtitle: 'Rahne Sinclair', aspect: 'justice', cost: 3, traits: 'X-Force', cardCode: '40051' },
+            { id: 'cypher-justice', name: 'Cypher', subtitle: 'Doug Ramsey', aspect: 'justice', cost: 2, traits: 'X-Force', cardCode: '41013' },
+            { id: 'chamber-justice', name: 'Chamber', subtitle: 'Jonothon Starsmore', aspect: 'justice', cost: 4, traits: 'Psionic X-Men', cardCode: '47011' },
+            { id: 'husk-justice', name: 'Husk', subtitle: 'Paige Guthrie', aspect: 'justice', cost: 4, traits: 'X-Men', cardCode: '47012' },
+            { id: 'manifold-justice', name: 'Manifold', subtitle: 'Eden Fesi', aspect: 'justice', cost: 3, traits: 'Avenger Wakanda', cardCode: '51014' },
+            { id: 'sentry-justice', name: 'Sentry', subtitle: 'Robert Reynolds', aspect: 'justice', cost: 3, traits: 'Aerial Avenger', cardCode: '58015' },
+            { id: 'blindspot-justice', name: 'Blindspot', subtitle: 'Sam Chung', aspect: 'justice', cost: 4, traits: 'Genius Martial Artist', cardCode: '60019' },
+            { id: 'cloak-justice', name: 'Cloak', subtitle: 'Tyrone Johnson', aspect: 'justice', cost: 3, traits: 'Defender', cardCode: '60020' },
+            { id: 'dagger-justice', name: 'Dagger', subtitle: 'Tandy Bowen', aspect: 'justice', cost: 3, traits: 'Defender', cardCode: '60021' },
+            { id: 'ghost-rider-justice', name: 'Ghost Rider', subtitle: 'Johnny Blaze', aspect: 'justice', cost: 3, traits: 'Defender', cardCode: '60022' },
+            { id: 'captain-marvel-justice', name: 'Captain Marvel', subtitle: 'Carol Danvers', aspect: 'justice', cost: 4, traits: 'Aerial Avenger', cardCode: '61015' },
+            { id: 'spider-woman-mattie-justice', name: 'Spider-Woman (Mattie Franklin)', subtitle: 'Mattie Franklin', aspect: 'justice', cost: 4, traits: 'Web-Warrior', cardCode: '61016' },
+            { id: 'squirrel-girl-justice', name: 'Squirrel Girl', subtitle: 'Doreen Green', aspect: 'justice', cost: 2, traits: 'Avenger', cardCode: '61017' },
+
+            // Leadership Allies
+            { id: 'hawkeye-leadership', name: 'Hawkeye (Clint Barton)', subtitle: 'Clint Barton', aspect: 'leadership', cost: 3, traits: 'Avenger', cardCode: '01066' },
+            { id: 'maria-hill-leadership', name: 'Maria Hill', subtitle: 'Maria Hill', aspect: 'leadership', cost: 2, traits: 'SHIELD', cardCode: '01067' },
+            { id: 'vision-leadership', name: 'Vision', subtitle: 'Vision', aspect: 'leadership', cost: 4, traits: 'Android Avenger', cardCode: '01068' },
+            { id: 'falcon-leadership', name: 'Falcon', subtitle: 'Sam Wilson', aspect: 'leadership', cost: 4, traits: 'Aerial Avenger', cardCode: '03011' },
+            { id: 'squirrel-girl-leadership', name: 'Squirrel Girl', subtitle: 'Doreen Green', aspect: 'leadership', cost: 2, traits: 'Avenger', cardCode: '03013' },
+            { id: 'wonder-man-leadership', name: 'Wonder Man', subtitle: 'Simon Williams', aspect: 'leadership', cost: 2, traits: 'Avenger', cardCode: '03014' },
+            { id: 'kate-bishop-leadership', name: 'Hawkeye (Kate Bishop)', subtitle: 'Kate Bishop', aspect: 'leadership', cost: 3, traits: 'Avenger', cardCode: '04011' },
+            { id: 'black-knight-leadership', name: 'Black Knight', subtitle: 'Dane Whitman', aspect: 'leadership', cost: 3, traits: 'Avenger', cardCode: '04012' },
+            { id: 'goliath-leadership', name: 'Goliath', subtitle: 'Bill Foster', aspect: 'leadership', cost: 4, traits: 'Avenger', cardCode: '04013' },
+            { id: 'us-agent-leadership', name: 'U.S. Agent', subtitle: 'John Walker', aspect: 'leadership', cost: 3, traits: 'Avenger', cardCode: '04014' },
+            { id: 'ant-man-hank-leadership', name: 'Ant-Man (Hank Pym)', subtitle: 'Hank Pym', aspect: 'leadership', cost: 0, traits: 'Avenger', cardCode: '12011' },
+            { id: 'giant-man-leadership', name: 'Giant-Man', subtitle: 'Raz Malhotra', aspect: 'leadership', cost: 5, traits: 'Avenger Giant', cardCode: '12012' },
+            { id: 'ronin-leadership', name: 'Ronin', subtitle: 'Maya Lopez', aspect: 'leadership', cost: 3, traits: 'Avenger', cardCode: '12013' },
+            { id: 'stinger-leadership', name: 'Stinger', subtitle: 'Cassie Lang', aspect: 'leadership', cost: 1, traits: 'Avenger', cardCode: '12014' },
+            { id: 'adam-warlock-leadership', name: 'Adam Warlock', subtitle: 'Adam Warlock', aspect: 'leadership', cost: 3, traits: 'Guardian Mystic', cardCode: '17011' },
+            { id: 'beta-ray-bill-leadership', name: 'Beta Ray Bill', subtitle: 'Beta Ray Bill', aspect: 'leadership', cost: 5, traits: 'Asgard Guardian', cardCode: '17012' },
+            { id: 'yondu-leadership', name: 'Yondu', subtitle: 'Yondu Udonta', aspect: 'leadership', cost: 4, traits: 'Guardian', cardCode: '17013' },
+            { id: 'captain-america-leadership', name: 'Captain America', subtitle: 'Steve Rogers', aspect: 'leadership', cost: 6, traits: 'Avenger', cardCode: '21011' },
+            { id: 'power-man-leadership', name: 'Power Man', subtitle: 'Victor Alvarez', aspect: 'leadership', cost: 3, traits: 'Avenger', cardCode: '21012' },
+            { id: 'white-tiger-leadership', name: 'White Tiger', subtitle: 'Ava Ayala', aspect: 'leadership', cost: 3, traits: 'Avenger', cardCode: '21013' },
+            { id: 'kaluu-leadership', name: 'Kaluu', subtitle: 'Kaluu', aspect: 'leadership', cost: 2, traits: 'Avenger Mystic', cardCode: '21014' },
+            { id: 'major-victory-leadership', name: 'Major Victory', subtitle: 'Vance Astro', aspect: 'leadership', cost: 2, traits: 'Guardian Kree', cardCode: '21053' },
+            { id: 'black-panther-leadership', name: 'Black Panther', subtitle: 'T\'Challa', aspect: 'leadership', cost: 4, traits: 'Avenger Wakanda', cardCode: '23012' },
+            { id: 'captain-marvel-leadership', name: 'Captain Marvel', subtitle: 'Carol Danvers', aspect: 'leadership', cost: 5, traits: 'Aerial Avenger', cardCode: '23013' },
+            { id: 'cloud-9-leadership', name: 'Cloud 9', subtitle: 'Abby Boylen', aspect: 'leadership', cost: 3, traits: 'Aerial Champion', cardCode: '29014' },
+            { id: 'falcon-champion-leadership', name: 'Falcon (Joaquín Torres)', subtitle: 'Joaquín Torres', aspect: 'leadership', cost: 4, traits: 'Aerial Champion', cardCode: '29015' },
+            { id: 'beast-leadership', name: 'Beast', subtitle: 'Hank McCoy', aspect: 'leadership', cost: 4, traits: 'Genius X-Men', cardCode: '33011' },
+            { id: 'mirage-leadership', name: 'Mirage', subtitle: 'Dani Moonstar', aspect: 'leadership', cost: 3, traits: 'Psionic X-Men', cardCode: '36015' },
+            { id: 'gentle-leadership', name: 'Gentle', subtitle: 'Nezhno Abidemi', aspect: 'leadership', cost: 3, traits: 'X-Men', cardCode: '36016' },
+            { id: 'pixie-leadership', name: 'Pixie', subtitle: 'Megan Gwynn', aspect: 'leadership', cost: 2, traits: 'Aerial X-Men', cardCode: '36017' },
+            { id: 'caliban-leadership', name: 'Caliban', subtitle: 'Caliban', aspect: 'leadership', cost: 3, traits: 'Morlock X-Force', cardCode: '40014' },
+            { id: 'fantomex-leadership', name: 'Fantomex', subtitle: 'Charlie Cluster-7', aspect: 'leadership', cost: 4, traits: 'X-Force', cardCode: '40015' },
+            { id: 'sunspot-leadership', name: 'Sunspot', subtitle: 'Roberto da Costa', aspect: 'leadership', cost: 3, traits: 'X-Force', cardCode: '40016' },
+            { id: 'cable-leadership', name: 'Cable', subtitle: 'Nathan Summers', aspect: 'leadership', cost: 4, traits: 'Psionic X-Force', cardCode: '45011' },
+            { id: 'x-23-leadership', name: 'X-23', subtitle: 'Laura Kinney', aspect: 'leadership', cost: 3, traits: 'X-Force', cardCode: '45012' },
+            { id: 'm-leadership', name: 'M (Monet St. Croix)', subtitle: 'Monet St. Croix', aspect: 'leadership', cost: 4, traits: 'Aerial X-Men', cardCode: '49012' },
+            { id: 'kid-omega-leadership', name: 'Kid Omega', subtitle: 'Quentin Quire', aspect: 'leadership', cost: 2, traits: 'Psionic X-Men', cardCode: '49013' },
+            { id: 'phoenix-leadership', name: 'Phoenix', subtitle: 'Jean Grey', aspect: 'leadership', cost: 3, traits: 'Psionic X-Men', cardCode: '49014' },
+            { id: 'cyclops-leadership', name: 'Cyclops', subtitle: 'Scott Summers', aspect: 'leadership', cost: 3, traits: 'X-Men', cardCode: '49015' },
+            { id: 'victoria-hand-leadership', name: 'Victoria Hand', subtitle: 'Victoria Hand', aspect: 'leadership', cost: 3, traits: 'SHIELD', cardCode: '50012' },
+            { id: 'slingshot-leadership', name: 'Slingshot', subtitle: 'Yo-Yo Rodriguez', aspect: 'leadership', cost: 3, traits: 'SHIELD Spy', cardCode: '50013' },
+            { id: 'aero-leadership', name: 'Aero', subtitle: 'Lei Ling', aspect: 'leadership', cost: 3, traits: 'Aerial Agent of Atlas', cardCode: '53015' },
+            { id: 'deathcry-leadership', name: 'Deathcry', subtitle: 'Sharra Neramani', aspect: 'leadership', cost: 3, traits: 'Avenger', cardCode: '59018' },
+            { id: 'namora-leadership', name: 'Namora', subtitle: 'Aquaria Neptunia', aspect: 'leadership', cost: 4, traits: 'Agent of Atlas Atlantis', cardCode: '59019' },
+            { id: 'thor-leadership', name: 'Thor (Odinson)', subtitle: 'Odinson', aspect: 'leadership', cost: 4, traits: 'Asgard Avenger', cardCode: '59020' },
+            { id: 'iron-fist-leadership', name: 'Iron Fist (Danny Rand)', subtitle: 'Danny Rand', aspect: 'leadership', cost: 3, traits: 'Defender Martial Artist', cardCode: '62012' },
+            { id: 'misty-knight-leadership', name: 'Misty Knight', subtitle: 'Misty Knight', aspect: 'leadership', cost: 3, traits: 'Defender Hero for Hire', cardCode: '62013' },
+            { id: 'valkyrie-leadership', name: 'Valkyrie', subtitle: 'Brunnhilde', aspect: 'leadership', cost: 3, traits: 'Asgard Defender', cardCode: '62014' },
+            { id: 'moondragon-leadership', name: 'Moondragon', subtitle: 'Heather Douglas', aspect: 'leadership', cost: 4, traits: 'Defender Psionic', cardCode: '', customImgUrl: 'https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-19-15-screenshot.png?strip=info&w=1488' },
+
+            // Protection Allies
+            { id: 'black-widow-protection', name: 'Black Widow', subtitle: 'Natasha Romanoff', aspect: 'protection', cost: 3, traits: 'SHIELD Spy', cardCode: '01075' },
+            { id: 'luke-cage-protection', name: 'Luke Cage', subtitle: 'Luke Cage', aspect: 'protection', cost: 4, traits: 'Defender', cardCode: '01076' },
+            { id: 'brother-voodoo-protection', name: 'Brother Voodoo', subtitle: 'Jericho Drumm', aspect: 'protection', cost: 3, traits: 'Avenger Mystic', cardCode: '09012' },
+            { id: 'nova-protection', name: 'Nova', subtitle: 'Sam Alexander', aspect: 'protection', cost: 4, traits: 'Champion', cardCode: '05012' },
+            { id: 'multiple-man-protection', name: 'Multiple Man', subtitle: 'Jamie Madrox', aspect: 'protection', cost: 4, traits: 'X-Factor', cardCode: '14012' },
+            { id: 'warlock-protection', name: 'Warlock', subtitle: 'Warlock', aspect: 'protection', cost: 3, traits: 'X-Factor', cardCode: '14013' },
+            { id: 'starhawk-protection', name: 'Starhawk', subtitle: 'Stakar Ogord', aspect: 'protection', cost: 2, traits: 'Aerial Guardian', cardCode: '16012' },
+            { id: 'martyr-protection', name: 'Martyr', subtitle: 'Phyla-Vell', aspect: 'protection', cost: 4, traits: 'Guardian', cardCode: '19012' },
+            { id: 'moondragon-protection', name: 'Moondragon', subtitle: 'Heather Douglas', aspect: 'protection', cost: 3, traits: 'Guardian Psionic', cardCode: '19013' },
+            { id: 'charlie-27-protection', name: 'Charlie-27', subtitle: 'Charlie-27', aspect: 'protection', cost: 4, traits: 'Guardian', cardCode: '21059' },
+            { id: 'jocasta-protection', name: 'Jocasta', subtitle: 'Jocasta', aspect: 'protection', cost: 3, traits: 'Android Avenger', cardCode: '26013' },
+            { id: 'protector-protection', name: 'Protector', subtitle: 'Alexis', aspect: 'protection', cost: 4, traits: 'Android Avenger', cardCode: '26014' },
+            { id: 'victor-mancha-protection', name: 'Victor Mancha', subtitle: 'Victor Mancha', aspect: 'protection', cost: 2, traits: 'Android Avenger', cardCode: '26015' },
+            { id: 'miles-morales-protection', name: 'Spider-Man (Miles Morales)', subtitle: 'Miles Morales', aspect: 'protection', cost: 4, traits: 'Web-Warrior', cardCode: '27011' },
+            { id: 'spider-uk-protection', name: 'Spider-UK', subtitle: 'Billy Braddock', aspect: 'protection', cost: 3, traits: 'Web-Warrior', cardCode: '27012' },
+            { id: 'spider-man-noir-protection', name: 'Spider-Man Noir', subtitle: 'Peter Parker', aspect: 'protection', cost: 3, traits: 'Web-Warrior', cardCode: '31015' },
+            { id: 'nightcrawler-protection', name: 'Nightcrawler', subtitle: 'Kurt Wagner', aspect: 'protection', cost: 3, traits: 'X-Men', cardCode: '32011' },
+            { id: 'polaris-protection', name: 'Polaris', subtitle: 'Lorna Dane', aspect: 'protection', cost: 3, traits: 'X-Men', cardCode: '32012' },
+            { id: 'rockslide-protection', name: 'Rockslide', subtitle: 'Santo Vaccarro', aspect: 'protection', cost: 4, traits: 'X-Men', cardCode: '33013' },
+            { id: 'iceman-protection', name: 'Iceman', subtitle: 'Bobby Drake', aspect: 'protection', cost: 3, traits: 'X-Men', cardCode: '38010' },
+            { id: 'karma-protection', name: 'Karma', subtitle: 'Xi\'an Coy Manh', aspect: 'protection', cost: 4, traits: 'Psionic X-Men', cardCode: '38011' },
+            { id: 'armor-protection', name: 'Armor', subtitle: 'Hisako Ichiki', aspect: 'protection', cost: 2, traits: 'X-Men', cardCode: '38012' },
+            { id: 'elixir-protection', name: 'Elixir', subtitle: 'Josh Foley', aspect: 'protection', cost: 4, traits: 'X-Force', cardCode: '42011' },
+            { id: 'siryn-protection', name: 'Siryn', subtitle: 'Theresa Cassidy', aspect: 'protection', cost: 4, traits: 'Aerial X-Force', cardCode: '42012' },
+            { id: 'warpath-protection', name: 'Warpath', subtitle: 'James Proudstar', aspect: 'protection', cost: 4, traits: 'Aerial X-Force', cardCode: '42013' },
+            { id: 'rogue-protection', name: 'Rogue', subtitle: 'Anna Marie', aspect: 'protection', cost: 4, traits: 'X-Men', cardCode: '48012' },
+            { id: 'northstar-protection', name: 'Northstar', subtitle: 'Jean-Paul Beaubier', aspect: 'protection', cost: 3, traits: 'Aerial X-Men', cardCode: '48013' },
+            { id: 'scarlet-spider-protection', name: 'Scarlet Spider (Ben Reilly)', subtitle: 'Ben Reilly', aspect: 'protection', cost: 3, traits: 'Web-Warrior', cardCode: '52013' },
+            { id: 'spider-byte-protection', name: 'Spider-Byte', subtitle: 'Margo Kess', aspect: 'protection', cost: 3, traits: 'Web-Warrior', cardCode: '52014' },
+            { id: 'patriot-protection', name: 'Patriot', subtitle: 'Elijah Bradley', aspect: 'protection', cost: 3, traits: 'Avenger', cardCode: '56041' },
+            { id: 'echo-protection', name: 'Echo', subtitle: 'Maya Lopez', aspect: 'protection', cost: 3, traits: 'Defender Martial Artist', cardCode: '61038' },
+            { id: 'helpful-bystander-protection', name: 'Helpful Bystander', subtitle: '', aspect: 'protection', cost: 1, traits: '', cardCode: '62012', customImgUrl: 'https://hallofheroeslcg.com/wp-content/uploads/2026/08/12.png?strip=info&w=300' },
+            { id: 'iron-fist-lin-lie-protection', name: 'Iron Fist (Lin Lie)', subtitle: 'Lin Lie', aspect: 'protection', cost: 4, traits: 'Defender Martial Artist', cardCode: '64014', customImgUrl: 'https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-10-16-screenshot.png?strip=info&w=1411' },
+            { id: 'moon-knight-protection', name: 'Moon Knight', subtitle: 'Marc Spector', aspect: 'protection', cost: 4, traits: 'Defender', cardCode: '', customImgUrl: 'https://hallofheroeslcg.com/wp-content/uploads/2026/09/marvel-champions_-the-card-game-shadowland-gameplay-20-13-screenshot.png?strip=info&w=1456' },
+
+            // 'Pool Allies
+            { id: 'dogpool-pool', name: 'Dogpool', subtitle: 'Wilson', aspect: 'pool', cost: 3, traits: 'Deadpool Corps', cardCode: '44013' },
+            { id: 'headpool-pool', name: 'Headpool', subtitle: 'Wade Wilson', aspect: 'pool', cost: 3, traits: 'Deadpool Corps', cardCode: '44014' },
+            { id: 'kidpool-pool', name: 'Kidpool', subtitle: 'Wade Wilson', aspect: 'pool', cost: 3, traits: 'Deadpool Corps', cardCode: '44015' },
+            { id: 'lady-deadpool-pool', name: 'Lady Deadpool', subtitle: 'Wanda Wilson', aspect: 'pool', cost: 4, traits: 'Deadpool Corps', cardCode: '44016' },
+            { id: 'bob-agent-of-hydra-pool', name: 'Bob, Agent of Hydra', subtitle: 'Bob', aspect: 'pool', cost: 2, traits: 'Hydra', cardCode: '44043' },
+            { id: 'negasonic-pool', name: 'Negasonic Teenage Warhead', subtitle: 'Ellie Phimister', aspect: 'pool', cost: 4, traits: 'X-Force', cardCode: '44044' }
+        ];
+
+        let unrankedPool = [...masterAllyPool];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+
+            document.addEventListener('click', () => {
+                const menu = document.getElementById('context-menu');
+                menu.style.display = 'none';
+            });
+        });
+
+        function copyReportEmail(e, linkEl) {
+            const email = 'mcdeckdiscussions@gmail.com';
+            if (navigator.clipboard && window.isSecureContext) {
+                e.preventDefault();
+                navigator.clipboard.writeText(email).then(() => {
+                    const originalText = linkEl.innerHTML;
+                    linkEl.innerHTML = `✅ Copied <strong>${email}</strong> to clipboard!`;
+                    setTimeout(() => {
+                        linkEl.innerHTML = originalText;
+                    }, 3000);
+                });
+            }
+        }
+
+        function renderAll() {
+            renderTierBoard();
+            renderHeroPool();
+            updateFilterUI();
+        }
+
+        function isFilterActive() {
+            const searchVal = document.getElementById('search-input').value.trim();
+            const aspectVal = document.getElementById('aspect-filter').value;
+            const costVal = document.getElementById('cost-filter').value;
+            const traitVal = document.getElementById('trait-filter').value;
+            return searchVal !== '' || aspectVal !== 'ALL' || costVal !== 'ALL' || traitVal !== 'ALL';
+        }
+
+        function allyMatchesFilter(ally) {
+            const searchVal = document.getElementById('search-input').value.toLowerCase().trim();
+            const aspectVal = document.getElementById('aspect-filter').value;
+            const costVal = document.getElementById('cost-filter').value;
+            const traitVal = document.getElementById('trait-filter').value;
+
+            const matchesSearch = searchVal === '' ||
+                ally.name.toLowerCase().includes(searchVal) ||
+                (ally.subtitle && ally.subtitle.toLowerCase().includes(searchVal));
+            const matchesAspect = aspectVal === 'ALL' || ally.aspect === aspectVal;
+            const matchesCost = costVal === 'ALL' ||
+                (costVal === '5+' ? ally.cost >= 5 : String(ally.cost) === costVal);
+            const matchesTrait = traitVal === 'ALL' ||
+                ally.traits.split(' ').includes(traitVal) ||
+                (['Deadpool Corps', 'Dora Milaje', 'Agent of Atlas', 'Hero for Hire', 'Martial Artist'].includes(traitVal) && ally.traits.includes(traitVal));
+
+            return matchesSearch && matchesAspect && matchesCost && matchesTrait;
+        }
+
+        function clearFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('aspect-filter').value = 'ALL';
+            document.getElementById('cost-filter').value = 'ALL';
+            document.getElementById('trait-filter').value = 'ALL';
+            applyFilters();
+        }
+
+        function applyFilters() {
+            renderAll();
+        }
+
+        function updateFilterUI() {
+            const active = isFilterActive();
+            const clearBtn = document.getElementById('clear-filters-btn');
+            const statsEl = document.getElementById('filter-stats');
+
+            clearBtn.style.display = active ? 'inline-block' : 'none';
+
+            if (!active) {
+                statsEl.textContent = `Showing all ${masterAllyPool.length} allies`;
+            } else {
+                const rankedMatches = tiers.reduce((acc, tier) => acc + tier.heroes.filter(allyMatchesFilter).length, 0);
+                const unrankedMatches = unrankedPool.filter(allyMatchesFilter).length;
+                statsEl.textContent = `Matches: ${rankedMatches} ranked, ${unrankedMatches} unranked`;
+            }
+        }
+
+        function renderTierBoard() {
+            const board = document.getElementById('tier-board');
+            board.innerHTML = '';
+
+            const filterActive = isFilterActive();
+            const boardMode = document.getElementById('board-filter-mode').value;
+
+            tiers.forEach((tier) => {
+                const row = document.createElement('div');
+                row.className = 'tier-row';
+                row.id = tier.id;
+
+                const matchingCount = tier.heroes.filter(allyMatchesFilter).length;
+                const countBadge = (filterActive && boardMode !== 'POOL_ONLY')
+                    ? `<span class="tier-match-count">${matchingCount} of ${tier.heroes.length}</span>`
+                    : '';
+
+                row.innerHTML = `
+                    <div class="tier-header" style="background-color: ${tier.color};">
+                        <div class="tier-header-text" onclick="editTierLabel('${tier.id}')" title="Click to edit text">
+                            ${tier.label}
+                            ${countBadge}
+                        </div>
+                        <div class="color-picker-btn" title="Click to change color">
+                            🎨
+                            <input type="color" class="tier-color-input" value="${tier.color}" onchange="changeTierColor('${tier.id}', this.value)">
+                        </div>
+                    </div>
+                    <div class="tier-dropzone" data-tier-id="${tier.id}" ondrop="handleDrop(event)" ondragover="handleDragOver(event)">
+                        ${tier.heroes.map(ally => {
+                            let filterClass = '';
+                            if (filterActive && boardMode !== 'POOL_ONLY') {
+                                const matches = allyMatchesFilter(ally);
+                                if (matches) {
+                                    filterClass = 'filter-highlighted';
+                                } else {
+                                    filterClass = (boardMode === 'HIDE') ? 'filter-hidden' : 'filter-dimmed';
+                                }
+                            }
+                            return createAllyCardHTML(ally, filterClass);
+                        }).join('')}
+                    </div>
+                    <div class="tier-actions">
+                        <button onclick="moveTier('${tier.id}', -1)">▲</button>
+                        <button onclick="deleteTier('${tier.id}')">✕</button>
+                        <button onclick="moveTier('${tier.id}', 1)">▼</button>
+                    </div>
+                `;
+                board.appendChild(row);
+            });
+        }
+
+        function renderHeroPool() {
+            const poolContainer = document.getElementById('hero-pool');
+            const filtered = unrankedPool.filter(allyMatchesFilter);
+
+            document.getElementById('pool-count').textContent = isFilterActive()
+                ? `${filtered.length} / ${unrankedPool.length}`
+                : unrankedPool.length;
+            poolContainer.innerHTML = filtered.map(ally => createAllyCardHTML(ally)).join('');
+        }
+
+        function handleCardImgError(imgEl, cardCode) {
+            if (!imgEl.dataset.triedJpg && cardCode) {
+                imgEl.dataset.triedJpg = 'true';
+                imgEl.src = `https://marvelcdb.com/bundles/cards/${cardCode}.jpg`;
+            } else {
+                imgEl.style.display = 'none';
+                imgEl.nextElementSibling.style.display = 'flex';
+            }
+        }
+
+        function createAllyCardHTML(ally, extraClass = '') {
+            const aspectLabel = ally.aspect.charAt(0).toUpperCase() + ally.aspect.slice(1);
+            const titleText = `${ally.name} (${aspectLabel} • Cost ${ally.cost}) - Right click to select tier`;
+            const aspectClass = `aspect-${ally.aspect}`;
+
+            if ((ally.customImgUrl && ally.customImgUrl.trim() !== '') || (ally.cardCode && ally.cardCode.trim() !== '')) {
+                const imgUrl = (ally.customImgUrl && ally.customImgUrl.trim() !== '')
+                    ? ally.customImgUrl
+                    : `https://marvelcdb.com/bundles/cards/${ally.cardCode}.png`;
+                const codeArg = ally.customImgUrl ? '' : (ally.cardCode || '');
+                return `
+                    <div class="hero-card ${aspectClass} ${extraClass}" 
+                         draggable="true" 
+                         id="card-${ally.id}" 
+                         data-hero-id="${ally.id}" 
+                         ondragstart="handleDragStart(event)"
+                         onclick="quickMoveHero('${ally.id}')"
+                         oncontextmenu="showContextMenu(event, '${ally.id}')"
+                         title="${titleText}">
+                        <img src="${imgUrl}" alt="${ally.name}" class="hero-img" loading="lazy" onerror="handleCardImgError(this, '${codeArg}')" />
+                        <div class="hero-fallback" style="display:none;">
+                            <div>
+                                <div class="hero-name">${ally.name}</div>
+                                <div class="hero-alter">Cost: ${ally.cost}</div>
+                            </div>
+                            <div class="hero-badge badge-${ally.aspect}">${ally.aspect}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="hero-card ${aspectClass} ${extraClass}" 
+                     draggable="true" 
+                     id="card-${ally.id}" 
+                     data-hero-id="${ally.id}" 
+                     ondragstart="handleDragStart(event)"
+                     onclick="quickMoveHero('${ally.id}')"
+                     oncontextmenu="showContextMenu(event, '${ally.id}')"
+                     title="${titleText}">
+                    <div class="hero-fallback">
+                        <div>
+                            <div class="hero-name">${ally.name}</div>
+                            <div class="hero-alter">Cost: ${ally.cost}</div>
+                        </div>
+                        <div class="hero-badge badge-${ally.aspect}">${ally.aspect}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* Context Menu Handling */
+        function showContextMenu(e, allyId) {
+            e.preventDefault();
+            selectedHeroForContext = allyId;
+
+            const menu = document.getElementById('context-menu');
+            let menuHTML = '';
+
+            tiers.forEach(tier => {
+                menuHTML += `
+                    <div class="context-item" onclick="moveHeroToDestination('${allyId}', '${tier.id}')">
+                        <span class="context-color-dot" style="background-color: ${tier.color};"></span>
+                        Move to ${tier.label}
+                    </div>
+                `;
+            });
+
+            menuHTML += `<div class="context-divider"></div>`;
+            menuHTML += `
+                <div class="context-item" onclick="moveHeroToDestination('${allyId}', null)">
+                    ↩️ Return to Unranked Pool
+                </div>
+            `;
+
+            menu.innerHTML = menuHTML;
+            menu.style.left = `${e.pageX}px`;
+            menu.style.top = `${e.pageY}px`;
+            menu.style.display = 'block';
+        }
+
+        function handleDragStart(e) {
+            const cardElement = e.target.closest('.hero-card');
+            if (cardElement) {
+                e.dataTransfer.setData('text/plain', cardElement.dataset.heroId);
+                e.dataTransfer.effectAllowed = 'move';
+            }
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const allyId = e.dataTransfer.getData('text/plain');
+            const dropzone = e.target.closest('.tier-dropzone');
+            
+            if (!dropzone) return;
+
+            const targetTierId = dropzone.dataset.tierId || null;
+            let targetIndex = null;
+            const visibleCards = Array.from(dropzone.querySelectorAll('.hero-card:not(#card-' + allyId + '):not(.filter-hidden)'));
+            
+            if (visibleCards.length > 0) {
+                const lastCardBox = visibleCards[visibleCards.length - 1].getBoundingClientRect();
+                
+                if (e.clientX > lastCardBox.right && e.clientY >= lastCardBox.top && e.clientY <= lastCardBox.bottom + 40) {
+                    targetIndex = null;
+                } else {
+                    let closestIndex = 0;
+                    let minDistance = Infinity;
+
+                    visibleCards.forEach((card, index) => {
+                        const box = card.getBoundingClientRect();
+                        const cardMidX = box.left + box.width / 2;
+                        const cardMidY = box.top + box.height / 2;
+                        
+                        const dist = Math.hypot(e.clientX - cardMidX, e.clientY - cardMidY);
+                        if (dist < minDistance) {
+                            minDistance = dist;
+                            closestIndex = index;
+                        }
+                    });
+
+                    const targetCard = visibleCards[closestIndex];
+                    const closestBox = targetCard.getBoundingClientRect();
+                    const closestMidX = closestBox.left + closestBox.width / 2;
+                    const insertAfter = e.clientX > closestMidX;
+
+                    if (targetTierId) {
+                        const tier = tiers.find(t => t.id === targetTierId);
+                        const actualIdx = tier.heroes.filter(h => h.id !== allyId).findIndex(h => h.id === targetCard.dataset.heroId);
+                        targetIndex = insertAfter ? actualIdx + 1 : actualIdx;
+                    }
+                }
+            }
+
+            moveHeroToDestination(allyId, targetTierId, targetIndex);
+        }
+
+        function moveHeroToDestination(allyId, targetTierId, targetIndex = null) {
+            let foundAlly = masterAllyPool.find(h => h.id === allyId);
+            if (!foundAlly) return;
+
+            unrankedPool = unrankedPool.filter(h => h.id !== allyId);
+            tiers.forEach(t => {
+                t.heroes = t.heroes.filter(h => h.id !== allyId);
+            });
+
+            if (targetTierId) {
+                const targetTier = tiers.find(t => t.id === targetTierId);
+                if (targetTier) {
+                    if (targetIndex !== null && targetIndex >= 0 && targetIndex <= targetTier.heroes.length) {
+                        targetTier.heroes.splice(targetIndex, 0, foundAlly);
+                    } else {
+                        targetTier.heroes.push(foundAlly);
+                    }
+                }
+            } else {
+                if (targetIndex !== null && targetIndex >= 0 && targetIndex <= unrankedPool.length) {
+                    unrankedPool.splice(targetIndex, 0, foundAlly);
+                } else {
+                    unrankedPool.push(foundAlly);
+                }
+            }
+
+            renderAll();
+        }
+
+        function quickMoveHero(allyId) {
+            const isInPool = unrankedPool.some(h => h.id === allyId);
+            if (isInPool && tiers.length > 0) {
+                moveHeroToDestination(allyId, tiers[0].id);
+            } else {
+                moveHeroToDestination(allyId, null);
+            }
+        }
+
+        function addTierRow() {
+            const newId = 'tier-' + Date.now();
+            const colors = ['#de1bce', '#28e256', '#e4f312', '#00fffb', '#ea331f'];
+            const randomColor = colors[tiers.length % colors.length];
+            
+            tiers.push({
+                id: newId,
+                label: 'NEW TIER',
+                color: randomColor,
+                heroes: []
+            });
+            renderAll();
+        }
+
+        function deleteTier(tierId) {
+            const tier = tiers.find(t => t.id === tierId);
+            if (tier && tier.heroes.length > 0) {
+                unrankedPool.push(...tier.heroes);
+            }
+            tiers = tiers.filter(t => t.id !== tierId);
+            renderAll();
+        }
+
+        function moveTier(tierId, direction) {
+            const index = tiers.findIndex(t => t.id === tierId);
+            if (index < 0) return;
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= tiers.length) return;
+
+            const temp = tiers[index];
+            tiers[index] = tiers[newIndex];
+            tiers[newIndex] = temp;
+            renderAll();
+        }
+
+        function editTierLabel(tierId) {
+            const tier = tiers.find(t => t.id === tierId);
+            if (!tier) return;
+            const newLabel = prompt('Enter Tier Label:', tier.label);
+            if (newLabel !== null && newLabel.trim() !== '') {
+                tier.label = newLabel.trim();
+                renderAll();
+            }
+        }
+
+        function changeTierColor(tierId, newColor) {
+            const tier = tiers.find(t => t.id === tierId);
+            if (tier) {
+                tier.color = newColor;
+                renderAll();
+            }
+        }
+
+        function resetBoard() {
+            if (confirm('Reset all allies to unranked?')) {
+                unrankedPool = [...masterAllyPool];
+                tiers.forEach(t => t.heroes = []);
+                renderAll();
+            }
+        }
+
+        function saveListToStorage() {
+            const saveData = {
+                tiers: tiers,
+                unrankedPool: unrankedPool
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(saveData, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "marvel_ally_tier_list_save.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        // Automatically sync loaded allies with latest masterAllyPool data & merge newly added allies
+        function syncAllyData(allyObj) {
+            const master = masterAllyPool.find(m => m.id === allyObj.id);
+            return master ? { ...master } : allyObj;
+        }
+
+        function loadListFromStorage() {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = '.json';
+            fileInput.onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (data.tiers && data.unrankedPool) {
+                            tiers = data.tiers.map(tier => ({
+                                ...tier,
+                                heroes: tier.heroes.map(syncAllyData)
+                            }));
+                            unrankedPool = data.unrankedPool.map(syncAllyData);
+
+                            // Automatically append any newly added allies not present in older JSON saves
+                            const existingIds = new Set([
+                                ...tiers.flatMap(t => t.heroes.map(h => h.id)),
+                                ...unrankedPool.map(h => h.id)
+                            ]);
+                            const newAllies = masterAllyPool.filter(m => !existingIds.has(m.id));
+                            unrankedPool.push(...newAllies);
+
+                            renderAll();
+                            alert('Ally tier list loaded and synced with latest cards!');
+                        } else {
+                            alert('Invalid save file format.');
+                        }
+                    } catch (err) {
+                        alert('Error reading save file.');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            fileInput.click();
+        }
+    </script>
+</body>
+</html>
