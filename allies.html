@@ -655,7 +655,9 @@
     <div id="context-menu"></div>
 
     <script>
-        let tiers = [
+        const LOCAL_STORAGE_KEY = 'mc_ally_tier_list_v1';
+
+        const defaultTiers = [
             { id: 'tier-1', label: 'Top-Tier Staples', color: '#de1bce', heroes: [] },
             { id: 'tier-2', label: 'Strong & Reliable', color: '#28e256', heroes: [] },
             { id: 'tier-3', label: 'Solid / Archetype Fit', color: '#e4f312', heroes: [] },
@@ -663,6 +665,7 @@
             { id: 'tier-5', label: 'Avoid', color: '#ea331f', heroes: [] }
         ];
 
+        let tiers = defaultTiers.map(t => ({ ...t, heroes: [] }));
         let selectedHeroForContext = null;
 
         // Deck-Building Ally Pool (Core Set through Wave 11)
@@ -882,13 +885,71 @@
 
         let unrankedPool = [...masterAllyPool];
 
+        // Automatically sync loaded allies with latest masterAllyPool data & merge newly added allies
+        function syncAllyData(allyObj) {
+            const master = masterAllyPool.find(m => m.id === allyObj.id);
+            return master ? { ...master } : allyObj;
+        }
+
+        function applySavedState(data) {
+            if (!data || !Array.isArray(data.tiers) || !Array.isArray(data.unrankedPool)) return false;
+
+            tiers = data.tiers.map(tier => ({
+                ...tier,
+                heroes: Array.isArray(tier.heroes) ? tier.heroes.map(syncAllyData) : []
+            }));
+            unrankedPool = data.unrankedPool.map(syncAllyData);
+
+            // Automatically append any newly added allies not present in older saves
+            const existingIds = new Set([
+                ...tiers.flatMap(t => t.heroes.map(h => h.id)),
+                ...unrankedPool.map(h => h.id)
+            ]);
+            const newAllies = masterAllyPool.filter(m => !existingIds.has(m.id));
+            unrankedPool.push(...newAllies);
+
+            return true;
+        }
+
+        function autoSaveToLocalStorage() {
+            try {
+                const saveData = {
+                    tiers: tiers,
+                    unrankedPool: unrankedPool
+                };
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(saveData));
+            } catch (err) {
+                console.warn('Could not auto-save to localStorage:', err);
+            }
+        }
+
+        function restoreFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                return applySavedState(parsed);
+            } catch (err) {
+                console.warn('Could not restore from localStorage:', err);
+                return false;
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            restoreFromLocalStorage();
             renderAll();
 
             document.addEventListener('click', () => {
                 const menu = document.getElementById('context-menu');
                 menu.style.display = 'none';
             });
+        });
+
+        // Also re-sync if user navigates back via browser back/forward cache
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted && restoreFromLocalStorage()) {
+                renderAll();
+            }
         });
 
         function copyReportEmail(e, linkEl) {
@@ -1206,6 +1267,7 @@
                 }
             }
 
+            autoSaveToLocalStorage();
             renderAll();
         }
 
@@ -1229,6 +1291,7 @@
                 color: randomColor,
                 heroes: []
             });
+            autoSaveToLocalStorage();
             renderAll();
         }
 
@@ -1238,6 +1301,7 @@
                 unrankedPool.push(...tier.heroes);
             }
             tiers = tiers.filter(t => t.id !== tierId);
+            autoSaveToLocalStorage();
             renderAll();
         }
 
@@ -1250,6 +1314,7 @@
             const temp = tiers[index];
             tiers[index] = tiers[newIndex];
             tiers[newIndex] = temp;
+            autoSaveToLocalStorage();
             renderAll();
         }
 
@@ -1259,6 +1324,7 @@
             const newLabel = prompt('Enter Tier Label:', tier.label);
             if (newLabel !== null && newLabel.trim() !== '') {
                 tier.label = newLabel.trim();
+                autoSaveToLocalStorage();
                 renderAll();
             }
         }
@@ -1267,14 +1333,16 @@
             const tier = tiers.find(t => t.id === tierId);
             if (tier) {
                 tier.color = newColor;
+                autoSaveToLocalStorage();
                 renderAll();
             }
         }
 
         function resetBoard() {
-            if (confirm('Reset all allies to unranked?')) {
+            if (confirm('Reset all allies to unranked and clear saved browser layout?')) {
                 unrankedPool = [...masterAllyPool];
-                tiers.forEach(t => t.heroes = []);
+                tiers = defaultTiers.map(t => ({ ...t, heroes: [] }));
+                localStorage.removeItem(LOCAL_STORAGE_KEY);
                 renderAll();
             }
         }
@@ -1293,12 +1361,6 @@
             downloadAnchor.remove();
         }
 
-        // Automatically sync loaded allies with latest masterAllyPool data & merge newly added allies
-        function syncAllyData(allyObj) {
-            const master = masterAllyPool.find(m => m.id === allyObj.id);
-            return master ? { ...master } : allyObj;
-        }
-
         function loadListFromStorage() {
             const fileInput = document.createElement('input');
             fileInput.type = 'file';
@@ -1310,21 +1372,8 @@
                 reader.onload = (event) => {
                     try {
                         const data = JSON.parse(event.target.result);
-                        if (data.tiers && data.unrankedPool) {
-                            tiers = data.tiers.map(tier => ({
-                                ...tier,
-                                heroes: tier.heroes.map(syncAllyData)
-                            }));
-                            unrankedPool = data.unrankedPool.map(syncAllyData);
-
-                            // Automatically append any newly added allies not present in older JSON saves
-                            const existingIds = new Set([
-                                ...tiers.flatMap(t => t.heroes.map(h => h.id)),
-                                ...unrankedPool.map(h => h.id)
-                            ]);
-                            const newAllies = masterAllyPool.filter(m => !existingIds.has(m.id));
-                            unrankedPool.push(...newAllies);
-
+                        if (applySavedState(data)) {
+                            autoSaveToLocalStorage();
                             renderAll();
                             alert('Ally tier list loaded and synced with latest cards!');
                         } else {
